@@ -3,20 +3,24 @@
    ═══════════════════════════════════════════════════════════════ */
 
 :root {
-    --bg: #f5f3f8;
-    --ink: #1a1a2e;
-    --ink-2: #44445a;
-    --ink-3: #74748a;
-    --paper: #ffffff;
-    --chrome: #f0f0f0;
-    --chrome-2: #dcdcdc;
-    --lilac: #e8e0f0;
-    --lilac-2: #d6c9e6;
-    --lilac-ink: #3a2d55;
-    --pink: #f5a0c0;
-    --pink-2: #fbd3e2;
-    --pink-ink: #b03a6a;
-    --shadow: 4px 4px 0 rgba(26, 26, 46, 0.28);
+    /* Dark editor theme: VS Code-style surfaces with plum + pink accents */
+    --bg: #181818;
+    --ink: #e8e6ea;
+    --ink-2: #bdb8c4;
+    --ink-3: #8d8896;
+    --paper: #1f1f1f;
+    --chrome: #252526;
+    --chrome-2: #252526;
+    --line: #313036;
+    --lilac: #2a2430;
+    --lilac-2: #3b3142;
+    --lilac-ink: #cdbde0;
+    --pink: #d65a98;
+    --pink-2: #3a2333;
+    --pink-ink: #ee8fbe;
+    --plum: #7a3e6a;
+    --on-pink: #1b1b1b;
+    --shadow: none;
     --mono: 'Space Mono', 'Courier New', monospace;
     --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
@@ -28,7 +32,7 @@ html { -webkit-text-size-adjust: 100%; }
 body {
     font-family: var(--sans);
     background: var(--bg);
-    background-image: radial-gradient(rgba(26, 26, 46, 0.06) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
     background-size: 22px 22px;
     color: var(--ink);
     font-size: 1rem;
@@ -461,7 +465,7 @@ a:hover { color: var(--ink); }
     position: fixed; inset: 0; z-index: 200;
     display: flex; align-items: center; justify-content: center; padding: 16px;
     background: var(--bg);
-    background-image: radial-gradient(rgba(26, 26, 46, 0.07) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
     background-size: 22px 22px;
 }
 .intro.out { animation: introOut 0.55s ease-in forwards; }
@@ -690,4 +694,123 @@ a:hover { color: var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   EDITOR THEME — dark surfaces, hairline borders, rounded cards,
+   pink "New" pills and plum progress bars, like the VS Code welcome page
+   ═══════════════════════════════════════════════════════════════ */
+
+a:hover { color: #fff; }
+
+/* Tab bar: dark strip, active tab underlined in pink */
+.tab-navigation { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 5px; }
+.tab-button {
+    background: transparent; border: 0; border-radius: 7px; color: var(--ink-3);
+    font-weight: 600; letter-spacing: 0.04em;
+}
+.tab-button:hover { background: var(--lilac); color: var(--ink); }
+.tab-button.active { background: var(--lilac); border: 0; color: #fff; box-shadow: inset 0 -2px 0 var(--pink); }
+
+/* Cards */
+.window, .callout-bubble, .stat {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 10px; box-shadow: none; overflow: hidden;
+}
+.callout-bubble { overflow: visible; }
+.callout-bubble::before { border-right-color: var(--line); }
+.title-bar {
+    background: var(--chrome); border-bottom: 1px solid var(--line);
+    font-weight: 400; color: var(--ink-3);
+}
+.title-bar .controls { opacity: 0.6; }
+.title-bar-lg h2 { color: var(--ink); }
+.window:hover { border-color: #3d3a44; }
+
+/* Plum progress bars under cards, like the walkthrough tiles */
+.case, .stat { position: relative; }
+.case::after, .stat::after {
+    content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: 32%;
+    background: var(--plum); border-radius: 0 4px 0 0;
+}
+.stat:nth-child(2)::after { width: 55%; }
+.stat:nth-child(3)::after { width: 78%; }
+.stat:nth-child(4)::after { width: 45%; }
+.case-highlight { background: linear-gradient(135deg, var(--paper) 0%, #2a1d27 100%); }
+.case-highlight .title-bar { background: var(--pink-2); color: var(--pink-ink); }
+.case-highlight::after { background: var(--pink); width: 60%; }
+
+/* Pink pills with dark text, like "New" and "Updated" */
+.profile-pills li, .new-tag, .new-badge, .view {
+    background: var(--pink); color: var(--on-pink); border: 0; border-radius: 4px;
+}
+.headshot { border: 1px solid var(--line); border-radius: 10px; box-shadow: none; }
+.profile .title { color: var(--ink-2); }
+.bubble-hint { background: var(--lilac); border-left-color: var(--pink); }
+.stat dt { color: #fff; }
+.stat dd { color: var(--ink-3); }
+
+/* Buttons */
+.replay-intro, .intro-x, .intro-skip, .modal-close {
+    background: #2a2a2e; color: var(--ink); border: 1px solid var(--line); border-radius: 6px;
+}
+.replay-intro:hover, .intro-x:hover, .intro-skip:hover, .modal-close:hover { background: var(--pink); color: var(--on-pink); }
+
+/* Explorer-style collapsibles */
+.cat, .impact-cat { --gh-border: var(--line); --gh-head: #222225; --gh-hover: #2a2a2e; --gh-muted: var(--ink-3); border-radius: 10px; }
+.cat.open, .impact-cat.open { border-color: var(--plum); box-shadow: 0 0 0 3px rgba(214, 90, 152, 0.15); }
+.cat-body { background: var(--paper); }
+.impact-body { background: #1b1b1b; }
+.cat-badge, .cat-num { background: var(--lilac); color: var(--lilac-ink); border-color: var(--line); }
+.cat.open .cat-badge, .impact-cat.open .cat-num { background: var(--pink); color: var(--on-pink); border-color: var(--pink); }
+.cat-title, .banner-title { color: var(--ink); }
+
+.skill-chip { background: var(--lilac); border-color: var(--lilac-2); color: var(--lilac-ink); }
+.skill-chip:hover { background: var(--pink-2); border-color: var(--pink-ink); color: #fff; }
+.skill-chip.active { background: var(--pink); border-color: var(--pink); color: var(--on-pink); box-shadow: 0 0 0 3px rgba(214, 90, 152, 0.25); }
+.proof { background: #1b1b1b; border-color: var(--line); border-left-color: var(--pink); }
+.step { background: var(--lilac); border-color: var(--lilac-2); color: var(--lilac-ink); }
+.story li:last-child .step { background: var(--pink); border-color: var(--pink); color: var(--on-pink); }
+.story a, .drawer a { color: var(--ink); }
+.story a:hover { color: var(--pink-ink); }
+
+/* Impact cases */
+.case-grid h5 { background: var(--lilac); border-color: var(--lilac-2); color: var(--lilac-ink); border-radius: 4px; }
+.case-grid .outcome h5 { background: var(--pink); border-color: var(--pink); color: var(--on-pink); }
+.case-foot { border-top-color: var(--line); }
+.chip { background: var(--lilac); border: 1px solid var(--lilac-2); border-radius: 999px; box-shadow: none; color: var(--lilac-ink); }
+.chip:hover { background: var(--pink); border-color: var(--pink); color: var(--on-pink); }
+.community-item, .community-item:nth-child(odd) { border-color: var(--line); }
+.plain-list li, .cert-row { border-bottom-color: var(--line); }
+.plain-list strong a { color: var(--ink); }
+
+/* Samples + contact */
+.project-card:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--plum); }
+.project-thumb { border-bottom: 1px solid var(--line); }
+.contact-link { background: var(--lilac); border: 1px solid var(--lilac-2); border-radius: 8px; box-shadow: none; color: var(--ink); }
+.contact-link:hover { background: var(--pink); border-color: var(--pink); color: var(--on-pink); }
+
+/* Modal */
+.image-modal { background: rgba(0, 0, 0, 0.82); }
+.modal-body { background: #111; }
+.modal-description { border-top: 1px solid var(--line); }
+.nav-button { background: var(--pink); color: var(--on-pink); border: 0; border-radius: 50%; }
+
+/* Data visuals */
+.fair li { background: #1b1b1b; border-color: var(--line); }
+.omop-map code { background: var(--lilac); border-color: var(--lilac-2); color: var(--lilac-ink); }
+.omop-map .om-target { background: var(--pink-2); border-color: var(--plum); color: #fff; }
+
+/* Intro on the dark stage */
+.intro-stage { background: radial-gradient(ellipse at 50% 70%, #2a1d27 0%, var(--paper) 70%); }
+.intro-foot { background: var(--chrome); border-top: 1px solid var(--line); }
+.face { background: #0e0e10; }
+.loader-bar { background: #111; border: 1px solid var(--line); border-radius: 4px; }
+.loader-bar i { background: repeating-linear-gradient(90deg, var(--pink) 0 12px, transparent 12px 15px); }
+.loader-text b { color: #6fd39a; }
+
+/* Mini me: a soft light outline so her dark hair and blazer show on the dark page */
+.mm-svg { filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.55)) drop-shadow(0 0 6px rgba(214, 90, 152, 0.35)); }
+
+@media (max-width: 900px) {
+    .callout-bubble::before { border-bottom-color: var(--line); border-right-color: transparent; }
 }
