@@ -144,7 +144,7 @@
         if (!anchor) return null;
 
         const box = (anchor.closest('.window') || anchor).getBoundingClientRect();
-        const label = anchor.querySelector('h1, h2, h3, span') || anchor;
+        const label = anchor.querySelector('.banner-title') || anchor.querySelector('h1, h2, h3, span') || anchor;
         const lr = label.getBoundingClientRect();
         const gutter = (innerWidth - box.right) > w * 0.75 + 16;
         const isHero = hero && anchor === hero.querySelector('.title-bar');
