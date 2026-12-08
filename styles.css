@@ -568,6 +568,43 @@ a:hover { color: var(--ink); }
     .cube-scene { padding-bottom: 14%; }
 }
 
+/* Code-flavoured asides: SQL, IF/THEN/ELSE, pandas, and the FAIR and OMOP visuals */
+.snip {
+    display: inline-block; max-width: 100%; overflow-wrap: anywhere;
+    font: 400 12.5px/1.6 var(--mono); color: #e8e0f0;
+    background: var(--ink); border-radius: 4px; padding: 6px 10px;
+    box-shadow: 2px 2px 0 var(--pink);
+}
+.snip .k { color: var(--pink); font-weight: 700; }
+.snip .s { color: #ffc93c; }
+.snip .c { color: #9a9ab0; }
+.snip .pick { color: #7fd1b9; font-weight: 700; }
+.proof-empty .snip { margin-top: 2px; }
+.page-head .snip { margin: 10px auto 2px; }
+.contact-section .snip { margin-bottom: 16px; }
+
+.fair { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+.fair li {
+    text-align: center; padding: 8px 4px; font: 400 12px/1.2 var(--mono); color: var(--lilac-ink);
+    background: var(--paper); border: 1px solid var(--lilac-2); border-radius: 6px;
+}
+.fair b { display: block; font: 800 1.5rem/1 var(--sans); color: var(--pink-ink); margin-bottom: 4px; }
+
+.omop-map { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+.om-sources { display: grid; gap: 4px; }
+.omop-map code {
+    font: 400 12px/1.3 var(--mono); padding: 4px 8px; border-radius: 4px;
+    background: var(--lilac); border: 1px solid var(--lilac-2); color: var(--lilac-ink);
+}
+.om-arrow { font: 700 1.4rem/1 var(--sans); color: var(--pink-ink); }
+.omop-map .om-target { background: var(--pink-2); border-color: var(--pink); color: var(--ink); padding: 8px 10px; }
+.om-target b { display: block; font-weight: 700; }
+@media (max-width: 640px) {
+    .fair { grid-template-columns: repeat(2, 1fr); }
+    .om-arrow { transform: rotate(90deg); }
+    .omop-map { flex-direction: column; align-items: flex-start; }
+}
+
 /* ═══════════════════════════════════════════════════════════════
    MINI ME — a pixel Ashley who points the way with a sunflower
    ═══════════════════════════════════════════════════════════════ */
