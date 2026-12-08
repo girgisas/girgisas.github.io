@@ -570,18 +570,15 @@ a:hover { color: var(--ink); }
 
 /* Code-flavoured asides: SQL, IF/THEN/ELSE, pandas, and the FAIR and OMOP visuals */
 .snip {
-    display: inline-block; max-width: 100%; overflow-wrap: anywhere;
-    font: 400 12.5px/1.6 var(--mono); color: #e8e0f0;
-    background: var(--ink); border-radius: 4px; padding: 6px 10px;
-    box-shadow: 2px 2px 0 var(--pink);
+    display: block; max-width: 100%; overflow-wrap: anywhere;
+    font: 400 12px/1.5 var(--mono); color: var(--ink-3); opacity: 0.85;
+    background: none; padding: 0;
 }
-.snip .k { color: var(--pink); font-weight: 700; }
-.snip .s { color: #ffc93c; }
-.snip .c { color: #9a9ab0; }
-.snip .pick { color: #7fd1b9; font-weight: 700; }
-.proof-empty .snip { margin-top: 2px; }
-.page-head .snip { margin: 10px auto 2px; }
-.contact-section .snip { margin-bottom: 16px; }
+.snip .k { color: var(--pink-ink); font-weight: 700; }
+.proof-empty .snip { margin-top: 4px; }
+.page-head .snip { margin: 6px auto 0; }
+.contact-section .snip { margin-bottom: 10px; }
+.om-caption { margin-top: 8px; font-size: 0.85rem; color: var(--ink-3); }
 
 .fair { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
 .fair li {

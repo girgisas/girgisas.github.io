@@ -55,7 +55,7 @@
                         </div>
                         <div class="loader">
                             <div class="loader-bar"><i></i></div>
-                            <p class="loader-text">ETL › <span class="etl">extracting…</span> <span class="pct">0%</span></p>
+                            <p class="loader-text"><span class="etl">gathering the data…</span> <span class="pct">0%</span></p>
                         </div>
                     </div>
                     <p class="intro-quote"><span class="q-spark" aria-hidden="true">✦</span>Knowledge is power.<span class="q-spark" aria-hidden="true">✦</span></p>
@@ -85,7 +85,7 @@
         (function tick(now) {
             const p = Math.min(100, Math.round((now - start) / 22));
             pct.textContent = p + '%';
-            stage.textContent = p < 34 ? 'extracting…' : p < 67 ? 'transforming…' : 'loading…';
+            stage.textContent = p < 34 ? 'gathering the data…' : p < 67 ? 'cleaning it up…' : 'loading it in…';
             if (p < 100 && root.classList.contains('play-intro')) requestAnimationFrame(tick);
         })(start);
 

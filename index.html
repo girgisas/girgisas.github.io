@@ -111,7 +111,7 @@
                                 <button class="skill-chip" data-story="omop" aria-pressed="false">Data Dictionaries</button>
                                 <button class="skill-chip" data-story="standards" aria-pressed="false">Healthcare Standardized Vocabularies (e.g., ICD-10-CA, SNOMED CT)</button>
                             </div>
-                            <p class="proof-empty"><code class="snip"><span class="k">SELECT</span> story <span class="k">FROM</span> data_architecture <span class="k">WHERE</span> skill = <span class="pick">‹pick a skill ↑›</span>;</code></p>
+                            <p class="proof-empty">↑ Pick a skill to read the story behind it. <code class="snip"><span class="k">SELECT</span> story <span class="k">WHERE</span> skill = your pick</code></p>
                             <div class="proof" data-story="sqletl" hidden>
                                 <h4>The story: SQL &amp; ETL</h4>
                                 <ol class="story">
@@ -127,11 +127,12 @@
                                     <li><span class="step">What I did</span><span>Brought them onto the OMOP Common Data Model and wrote the guidance partners used (<a href="#" data-goto="impact" data-target="case-dhdp">see the platform</a>).</span></li>
                                     <li><span class="step">Result</span><span>One common model, so partners across 100+ organizations could share and compare data.</span></li>
                                 </ol>
-                                <div class="omop-map" aria-label="Three different source fields mapped into one OMOP table">
-                                    <div class="om-sources"><code>site_a.dx_code</code><code>site_b.diagnosis</code><code>site_c.icd10_ca</code></div>
+                                <div class="omop-map" aria-label="Three hospitals each name the same diagnosis differently; OMOP gives them one shared format">
+                                    <div class="om-sources"><code>Site A: “dx_code”</code><code>Site B: “diagnosis”</code><code>Site C: “icd10_ca”</code></div>
                                     <span class="om-arrow" aria-hidden="true">→</span>
-                                    <code class="om-target">OMOP<b>condition_occurrence</b></code>
+                                    <code class="om-target">One shared format<b>OMOP</b></code>
                                 </div>
+                                <p class="om-caption">Three sites, three names for the same thing, one common language.</p>
                             </div>
                             <div class="proof" data-story="standards" hidden>
                                 <h4>The story: Health data standards</h4>
@@ -171,7 +172,7 @@
                                 <button class="skill-chip" data-story="stats" aria-pressed="false">Statistics</button>
                                 <button class="skill-chip" data-story="python" aria-pressed="false">EDA</button>
                             </div>
-                            <p class="proof-empty"><code class="snip">df[df.skill == <span class="pick">‹pick a skill ↑›</span>].story  <span class="c"># pandas, naturally</span></code></p>
+                            <p class="proof-empty">↑ Pick a skill to read the story behind it. <code class="snip">stories.filter(skill = your pick)</code></p>
                             <div class="proof" data-story="python" hidden>
                                 <h4>The story: Python analytics</h4>
                                 <ol class="story">
@@ -226,7 +227,7 @@
                                 <button class="skill-chip" data-story="supervised" aria-pressed="false">NLP</button>
                                 <button class="skill-chip" data-story="supervised" aria-pressed="false">NLTK</button>
                             </div>
-                            <p class="proof-empty"><code class="snip">model.predict(<span class="pick">‹pick a skill ↑›</span>)  <span class="c"># returns: the story</span></code></p>
+                            <p class="proof-empty">↑ Pick a skill to read the story behind it. <code class="snip">predict(your pick) → story</code></p>
                             <div class="proof" data-story="supervised" hidden>
                                 <h4>The story: Supervised learning &amp; NLP</h4>
                                 <ol class="story">
@@ -291,7 +292,7 @@
                                 <button class="skill-chip" data-story="llms" aria-pressed="false">Hugging Face Open Source Models</button>
                                 <button class="skill-chip" data-story="agents" aria-pressed="false">Real-world Use Cases (e.g., Evidence Synthesis, Agentic AI)</button>
                             </div>
-                            <p class="proof-empty"><code class="snip">&gt; prompt: <span class="s">&quot;Tell me the story behind</span> <span class="pick">‹pick a skill ↑›</span><span class="s">&quot;</span></code></p>
+                            <p class="proof-empty">↑ Pick a skill to read the story behind it. <code class="snip">“Tell me the story behind your pick”</code></p>
                             <div class="proof" data-story="llms" hidden>
                                 <h4>The story: LLM experimentation</h4>
                                 <ol class="story">
@@ -333,7 +334,7 @@
                                 <button class="skill-chip" data-story="change" aria-pressed="false">Feedback Mechanisms</button>
                                 <button class="skill-chip" data-story="change" aria-pressed="false">Learning Health Systems</button>
                             </div>
-                            <p class="proof-empty"><code class="snip"><span class="k">IF</span> clinician.needs_help <span class="k">THEN</span> support(<span class="pick">‹pick a skill ↑›</span>) <span class="k">END IF</span></code></p>
+                            <p class="proof-empty">↑ Pick a skill to read the story behind it. <code class="snip"><span class="k">IF</span> you pick a skill <span class="k">THEN</span> show its story</code></p>
                             <div class="proof" data-story="epic" hidden>
                                 <h4>The story: Epic go-live</h4>
                                 <ol class="story">
@@ -381,7 +382,7 @@
                                 <button class="skill-chip" data-story="governance" aria-pressed="false">Data Sovereignty</button>
                                 <button class="skill-chip" data-story="observability" aria-pressed="false">AI Observability</button>
                             </div>
-                            <p class="proof-empty"><code class="snip"><span class="k">IF</span> fair <span class="k">AND</span> private <span class="k">AND</span> explainable <span class="k">THEN</span> deploy <span class="k">ELSE</span> iterate  <span class="c">-- then</span> <span class="pick">‹pick a skill ↑›</span></code></p>
+                            <p class="proof-empty">↑ Pick a skill to read the story behind it. <code class="snip"><span class="k">IF</span> fair <span class="k">AND</span> private <span class="k">THEN</span> launch <span class="k">ELSE</span> improve</code></p>
                             <div class="proof" data-story="equity" hidden>
                                 <h4>The story: Health equity &amp; bias</h4>
                                 <ol class="story">
@@ -440,7 +441,7 @@
                                 <button class="skill-chip" data-story="codesign" aria-pressed="false">Use Case Mapping</button>
                                 <button class="skill-chip" data-story="ms365" aria-pressed="false">MS 365 Specialist (Certified)</button>
                             </div>
-                            <p class="proof-empty"><code class="snip"><span class="k">IF</span> scope &gt; capacity <span class="k">THEN</span> triage <span class="k">ELSE</span> ship  <span class="c">-- then</span> <span class="pick">‹pick a skill ↑›</span></code></p>
+                            <p class="proof-empty">↑ Pick a skill to read the story behind it. <code class="snip"><span class="k">IF</span> work &gt; time <span class="k">THEN</span> prioritize <span class="k">ELSE</span> deliver</code></p>
                             <div class="proof" data-story="agile" hidden>
                                 <h4>The story: Agile delivery</h4>
                                 <ol class="story">
@@ -491,7 +492,7 @@
         <section id="impact" class="tab-content">
             <div class="page-head">
                 <h2>Impact</h2>
-                <code class="snip"><span class="k">SELECT</span> outcome <span class="k">FROM</span> career <span class="k">ORDER BY</span> impact <span class="k">DESC</span>;</code>
+                <code class="snip"><span class="k">SELECT</span> outcomes <span class="k">ORDER BY</span> impact</code>
                 <p>The way I work, in three parts: leading programs, contributing research, and helping others build their data and AI skills.</p>
             </div>
 
@@ -728,7 +729,7 @@
         <section id="samples" class="tab-content">
             <div class="page-head">
                 <h2>Samples</h2>
-                <code class="snip">&gt;&gt;&gt; <span class="k">import</span> portfolio; portfolio.samples(hands_on=<span class="k">True</span>)</code>
+                <code class="snip">portfolio.samples(hands_on = <span class="k">True</span>)</code>
                 <p>Hands-on technical work. I can build these myself, so I know what to ask of the teams who build them.</p>
             </div>
 
@@ -818,7 +819,7 @@
                 <div class="title-bar"><span>new_message.txt</span><span class="controls" aria-hidden="true">_ [] x</span></div>
                 <div class="window-body contact-section">
                     <span class="sparkle s1" aria-hidden="true">✦</span>
-                    <code class="snip"><span class="k">if</span> initiative.needs_owner: email(<span class="s">&quot;ashley&quot;</span>) <span class="k">else</span>: say_hi()</code>
+                    <code class="snip"><span class="k">IF</span> you have an idea <span class="k">THEN</span> let’s talk <span class="k">ELSE</span> say hi anyway</code>
                     <h2>Have a data or AI initiative that needs an owner?</h2>
                     <p>I'm open to product, program, and data &amp; AI leadership roles in health, and always happy to talk with people working on the same problems.</p>
                     <div class="contact-links">
