@@ -142,7 +142,7 @@ a:hover { color: var(--ink); }
     border: 3px solid var(--ink); box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.2);
     margin-bottom: 12px;
 }
-.profile h1 { font: 800 clamp(1.9rem, 4vw, 2.5rem)/1.1 var(--sans); letter-spacing: -0.01em; }
+.profile h1 { font: 800 clamp(0.95rem, 2vw, 1.25rem)/1.2 var(--sans); letter-spacing: -0.01em; }
 .profile-pills { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px; }
 .profile-pills li {
     font: 700 11px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.04em;
@@ -174,8 +174,8 @@ a:hover { color: var(--ink); }
 /* Headline under the name */
 .profile .headshot { width: 220px; height: 220px; margin-bottom: 16px; }
 .headline {
-    margin-top: 6px;
-    font: 800 clamp(1.2rem, 2.6vw, 1.5rem)/1.2 var(--sans); letter-spacing: -0.01em;
+    margin-top: 2px;
+    font: 800 clamp(0.6rem, 1.3vw, 0.75rem)/1.2 var(--sans); letter-spacing: 0.02em;
     background: linear-gradient(90deg, var(--pink-ink), var(--lilac-ink));
     -webkit-background-clip: text; background-clip: text; color: transparent;
 }
