@@ -1,6 +1,6 @@
-// Intro: a puzzle cube rolls in while the page "loads" and solves itself, bursts
-// into 0s and 1s, and "Knowledge is power." shows before the portfolio. Plays once
-// per visit; "replay intro" replays it.
+// Intro: a puzzle cube rolls in while the page "loads", turns and solves itself
+// layer by layer, bursts into 0s and 1s, and "Knowledge is power." shows before the
+// portfolio. Plays once per visit.
 (function () {
     const intro = document.getElementById('intro');
     if (!intro) return;
@@ -12,12 +12,13 @@
     const STICKERS = ['#f5a0c0', '#e8e0f0', '#ffc93c', '#ffffff', '#7fd1b9', '#9b7fd1'];
 
     function cubeHTML() {
-        let n = 0;
         const faces = STICKERS.map((solved, f) => {
             let cells = '';
             for (let i = 0; i < 9; i++) {
                 const scrambled = STICKERS[(f * 7 + i * 5 + (i % 4)) % STICKERS.length];
-                cells += `<i style="--scr:${scrambled};--solve:${solved};--n:${n++}"></i>`;
+                // Stickers flip into place one layer (row) at a time
+                const delay = Math.floor(i / 3) * 0.55 + (i % 3) * 0.08 + f * 0.015;
+                cells += `<i style="--scr:${scrambled};--solve:${solved};--t:${delay.toFixed(3)}s"></i>`;
             }
             return `<div class="face face-${f}">${cells}</div>`;
         }).join('');
@@ -91,13 +92,17 @@
 
         intro.classList.add('s1');
         at(2300, () => {
+            intro.classList.add('solving');           // cube turns while each layer clicks into place
+            intro.querySelector('.loader-text').innerHTML = 'solving…';
+        });
+        at(4400, () => {
             intro.classList.add('solved');
             intro.querySelector('.loader-text').innerHTML = 'solved <b>✓</b> complete!';
         });
-        at(2900, () => intro.classList.add('s2'));   // loading bar fades
-        at(3300, () => intro.classList.add('s3'));   // cube bursts into 0s and 1s
-        at(4000, () => intro.classList.add('s4'));   // "Knowledge is power."
-        at(6200, finish);
+        at(5000, () => intro.classList.add('s2'));   // loading bar fades
+        at(5400, () => intro.classList.add('s3'));   // cube bursts into 0s and 1s
+        at(6100, () => intro.classList.add('s4'));   // "Knowledge is power."
+        at(8300, finish);
     }
 
     function finish() {
@@ -117,8 +122,6 @@
     document.addEventListener('keydown', e => {
         if (e.key === 'Escape' && root.classList.contains('play-intro')) finish();
     });
-
-    document.querySelectorAll('.replay-intro').forEach(btn => btn.addEventListener('click', play));
 
     if (root.classList.contains('play-intro')) play();
 })();
