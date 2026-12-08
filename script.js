@@ -1,84 +1,43 @@
 document.addEventListener('DOMContentLoaded', function() {
     const tabButtons = document.querySelectorAll('.tab-button');
     const tabContents = document.querySelectorAll('.tab-content');
+    const tabIds = Array.from(tabContents).map(content => content.id);
 
-    function switchTab(targetTab) {
+    function switchTab(targetTab, updateHash) {
+        if (!tabIds.includes(targetTab)) targetTab = 'about';
+
         tabButtons.forEach(button => {
-            button.classList.remove('active');
+            const isActive = button.dataset.tab === targetTab;
+            button.classList.toggle('active', isActive);
+            button.setAttribute('aria-current', isActive ? 'page' : 'false');
         });
-
         tabContents.forEach(content => {
-            content.classList.remove('active');
+            content.classList.toggle('active', content.id === targetTab);
         });
 
-        const activeButton = document.querySelector(`[data-tab="${targetTab}"]`);
-        const activeContent = document.getElementById(targetTab);
-
-        if (activeButton && activeContent) {
-            activeButton.classList.add('active');
-            activeContent.classList.add('active');
-        }
+        if (updateHash) history.replaceState(null, '', '#' + targetTab);
+        window.scrollTo({ top: 0 });
     }
 
     tabButtons.forEach(button => {
-        button.addEventListener('click', function(e) {
-            const targetTab = this.getAttribute('data-tab');
-            switchTab(targetTab);
+        button.addEventListener('click', () => switchTab(button.dataset.tab, true));
+    });
+
+    // In-page links (hero buttons, brand) that point at a tab
+    document.querySelectorAll('[data-tab-link]').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            switchTab(this.dataset.tabLink, true);
         });
     });
 
-    tabButtons.forEach(button => {
-        button.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                const targetTab = this.getAttribute('data-tab');
-                switchTab(targetTab);
-            }
-        });
-    });
+    // Support shareable links like girgisas.github.io/#impact
+    switchTab(location.hash.replace('#', '') || 'about', false);
+    window.addEventListener('hashchange', () => switchTab(location.hash.replace('#', ''), false));
 
-    // Removed slow scroll animations - elements appear immediately
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-    const projectCards = document.querySelectorAll('.project-card');
-    projectCards.forEach(card => {
-        card.addEventListener('mouseenter', function() {
-            this.style.transform = 'translateY(-8px) scale(1.02)';
-        });
-        
-        card.addEventListener('mouseleave', function() {
-            this.style.transform = 'translateY(0) scale(1)';
-        });
-    });
-
-    const timelineItems = document.querySelectorAll('.timeline-content');
-    timelineItems.forEach(item => {
-        item.addEventListener('mouseenter', function() {
-            this.style.transform = 'translateY(-4px)';
-            this.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.15)';
-        });
-        
-        item.addEventListener('mouseleave', function() {
-            this.style.transform = 'translateY(0)';
-            this.style.boxShadow = '0 1px 3px rgba(0, 0, 0, 0.1)';
-        });
-    });
-
-    const skillTags = document.querySelectorAll('.skill-tag, .project-tag, .interest-tag');
-    skillTags.forEach(tag => {
-        tag.addEventListener('mouseenter', function() {
-            this.style.background = '#1e293b';
-            this.style.color = 'white';
-            this.style.transform = 'scale(1.05)';
-        });
-        
-        tag.addEventListener('mouseleave', function() {
-            this.style.background = '#f1f5f9';
-            this.style.color = '#475569';
-            this.style.transform = 'scale(1)';
-        });
-    });
-
-    // Image Modal Functionality
+    // Image modal
     const imageModal = document.getElementById('imageModal');
     const modalImage = document.getElementById('modalImage');
     const modalTitle = document.getElementById('modalTitle');
@@ -86,44 +45,54 @@ document.addEventListener('DOMContentLoaded', function() {
     const modalClose = document.querySelector('.modal-close');
     const prevButton = document.querySelector('.prev-button');
     const nextButton = document.querySelector('.next-button');
-    
+
     let currentImageIndex = 0;
+    let lastFocused = null;
     const projectImages = [
         {
             src: '1. Supervised Machine Learning - Twitter Surveillance System in Python.png',
-            title: 'Twitter Surveillance System',
-            description: 'Real-time sentiment analysis system predicting COVID vaccine hesitancy from Twitter data with daily visualization outputs and classification model performance tracking.'
+            title: 'Twitter surveillance system',
+            description: 'Supervised ML in Python classifying COVID-19 vaccine-hesitant tweets, with daily prediction outputs and model performance tracking.'
         },
         {
             src: '2. Climate Change Dashboard constructed using Python_s matplotlib library.png',
-            title: 'Climate Change Dashboard',
-            description: 'Interactive Python dashboard visualizing global greenhouse gas emissions, regional CO2 trends, and top emitters per capita using matplotlib with multi-panel layout and time series analysis.'
+            title: 'Climate change dashboard',
+            description: 'Python and matplotlib dashboard of global greenhouse gas emissions, regional CO2 trends, and top per-capita emitters.'
         },
         {
             src: '3. SQL Cleansing and SAS Statistical Analysis of COVID-19 Data.png',
-            title: 'COVID-19 Data Analysis',
-            description: 'Comprehensive SQL and SAS analysis examining the association between COVID-19 deaths and vaccination rates using Ontario Open Data Catalogue with statistical correlation analysis.'
+            title: 'COVID-19 statistical analysis',
+            description: 'SQL cleansing and SAS correlation analysis of COVID-19 deaths and vaccination rates from the Ontario Open Data Catalogue.'
         },
         {
             src: '4. Data Wrangling Synthetic Medical Records in RapidMiner.png',
-            title: 'Medical Records Processing',
-            description: 'Advanced data wrangling pipeline for processing synthetic medical records using RapidMiner, focusing on data quality improvement and analytical readiness for healthcare research.'
+            title: 'Synthetic EMR processing',
+            description: 'RapidMiner pipeline cleaning and grouping synthetic medical records to make them ready for analysis.'
         }
     ];
 
+    function updateModalContent() {
+        const project = projectImages[currentImageIndex];
+        modalImage.src = project.src;
+        modalImage.alt = project.title;
+        modalTitle.textContent = project.title;
+        modalDescription.textContent = project.description;
+    }
+
     function openModal(index) {
+        lastFocused = document.activeElement;
         currentImageIndex = index;
         updateModalContent();
         imageModal.classList.add('active');
         document.body.style.overflow = 'hidden';
+        modalClose.focus();
     }
 
     function closeModal() {
         imageModal.classList.remove('active');
-        document.body.style.overflow = 'auto';
+        document.body.style.overflow = '';
+        if (lastFocused) lastFocused.focus();
     }
-
-    // Remove the old updateModalContent function as it's now redefined below
 
     function nextImage() {
         currentImageIndex = (currentImageIndex + 1) % projectImages.length;
@@ -135,92 +104,27 @@ document.addEventListener('DOMContentLoaded', function() {
         updateModalContent();
     }
 
-    // Event listeners for clickable images
-    const clickableImages = document.querySelectorAll('.clickable-image');
-    clickableImages.forEach((image, index) => {
-        image.addEventListener('click', () => openModal(index));
+    document.querySelectorAll('.clickable-image').forEach(card => {
+        card.addEventListener('click', () => openModal(Number(card.dataset.index)));
     });
 
-    // Modal controls
     modalClose.addEventListener('click', closeModal);
     nextButton.addEventListener('click', nextImage);
     prevButton.addEventListener('click', prevImage);
+    imageModal.addEventListener('click', e => { if (e.target === imageModal) closeModal(); });
 
-    // Close modal when clicking outside
-    imageModal.addEventListener('click', function(e) {
-        if (e.target === imageModal) {
-            closeModal();
-        }
-    });
-
-    // Keyboard navigation
     document.addEventListener('keydown', function(e) {
         if (!imageModal.classList.contains('active')) return;
-        
-        switch(e.key) {
-            case 'Escape':
-                closeModal();
-                break;
-            case 'ArrowLeft':
-                prevImage();
-                break;
-            case 'ArrowRight':
-                nextImage();
-                break;
-        }
+        if (e.key === 'Escape') closeModal();
+        if (e.key === 'ArrowLeft') prevImage();
+        if (e.key === 'ArrowRight') nextImage();
     });
 
-    // Touch/swipe support for mobile
+    // Swipe between images on phones
     let touchStartX = 0;
-    let touchEndX = 0;
-
-    function handleSwipe() {
-        const swipeThreshold = 50;
-        const swipeDistance = touchEndX - touchStartX;
-        
-        if (Math.abs(swipeDistance) > swipeThreshold) {
-            if (swipeDistance > 0) {
-                prevImage(); // Swipe right -> previous image
-            } else {
-                nextImage(); // Swipe left -> next image
-            }
-        }
-    }
-
-    modalImage.addEventListener('touchstart', function(e) {
-        touchStartX = e.changedTouches[0].screenX;
+    modalImage.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    modalImage.addEventListener('touchend', e => {
+        const distance = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(distance) > 50) distance > 0 ? prevImage() : nextImage();
     });
-
-    modalImage.addEventListener('touchend', function(e) {
-        touchEndX = e.changedTouches[0].screenX;
-        handleSwipe();
-    });
-
-    // Simple image modal without zoom
-    // Images are displayed as-is in the modal
-
-    function updateModalContent() {
-        const project = projectImages[currentImageIndex];
-        modalImage.src = project.src;
-        modalImage.alt = project.title;
-        modalTitle.textContent = project.title;
-        modalDescription.textContent = project.description;
-    }
 });
-
-// Collapsible sections functionality
-function toggleSection(sectionId) {
-    const content = document.getElementById(sectionId);
-    const header = content.previousElementSibling;
-    const icon = header.querySelector('.toggle-icon');
-    
-    if (content.classList.contains('expanded')) {
-        content.classList.remove('expanded');
-        icon.style.transform = 'rotate(0deg)';
-        icon.textContent = '▼';
-    } else {
-        content.classList.add('expanded');
-        icon.style.transform = 'rotate(180deg)';
-        icon.textContent = '▲';
-    }
-}
