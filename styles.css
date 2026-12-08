@@ -584,14 +584,20 @@ a:hover { color: var(--ink); }
 @keyframes mmLeaf { from { transform: scaleX(0); } }
 @keyframes mmBloom { from { transform: scale(0) rotate(-120deg); } }
 
-/* Running: legs swing and she bobs */
-.mm-leg-l { transform-origin: -3.5px -21px; }
-.mm-leg-r { transform-origin: 3.5px -21px; }
-.mini-me.running .mm-leg-l { animation: mmStride 0.32s linear infinite; }
-.mini-me.running .mm-leg-r { animation: mmStride 0.32s linear infinite reverse; }
-.mini-me.running .mm-svg { animation: mmBob 0.16s ease-in-out infinite alternate; }
-@keyframes mmStride { 0%, 100% { transform: rotate(28deg); } 50% { transform: rotate(-28deg); } }
-@keyframes mmBob { to { transform: translateY(-3px); } }
+/* Running: she steps foot over foot and hops along */
+.mini-me.running .mm-leg-l { animation: mmStep 0.36s linear infinite; }
+.mini-me.running .mm-leg-r { animation: mmStep 0.36s -0.18s linear infinite; }
+.mini-me.running .mm-svg { animation: mmHop 0.18s infinite; }
+@keyframes mmStep { 0%, 49% { transform: translateY(0); } 50%, 100% { transform: translateY(-3px); } }
+@keyframes mmHop {
+    0%, 100% { transform: translateY(0); animation-timing-function: ease-out; }
+    50% { transform: translateY(-7px); animation-timing-function: ease-in; }
+}
+
+/* The sunflower is the pointer: a soft ring pulses around it while she points */
+.mm-glow { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.mini-me.pointing .mm-glow { animation: mmPulse 1.4s ease-out infinite; }
+@keyframes mmPulse { 0% { opacity: 0.9; transform: scale(0.7); } 100% { opacity: 0; transform: scale(1.6); } }
 
 @media (max-width: 640px) {
     .mini-me { width: 104px; }

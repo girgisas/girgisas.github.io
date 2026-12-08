@@ -1,6 +1,8 @@
 // Mini me: a pixel Ashley who appears on top of ashley_girgis.exe once the page
-// loads, grows a sunflower, and uses it as a pointer. As the reader scrolls or
-// switches tabs she runs alongside and points at whatever window is in view.
+// loads, grows a sunflower, and uses it as a pointer. With a mouse she becomes the
+// cursor, holding the sunflower on the pointer wherever it goes. On touch screens,
+// or when the mouse leaves the page, she runs alongside as the reader scrolls or
+// switches tabs and points at whatever window is in view.
 (function () {
     const root = document.documentElement;
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -10,6 +12,7 @@
     const SHOULDER = { x: 9.5, y: -34 };
     const FEET = { x: 40, y: 64 };   // feet position inside the 80 x 68 viewBox
     const HEADROOM = 55;             // feet to the top of her hair
+    const REACH = 36;                // shoulder to the centre of the sunflower
 
     function spriteSVG() {
         let petals = '';
@@ -42,14 +45,20 @@
                     <rect x="-1" y="-51" width="5" height="2" fill="#1b1414"/>
                     <rect x="-4" y="-46" width="2" height="2" fill="#1b1414"/>
                     <rect x="1" y="-46" width="2" height="2" fill="#1b1414"/>
-                    <rect x="-2" y="-42" width="4" height="1" fill="#8a3b3b"/>
+                    <rect x="-5" y="-43" width="2" height="1" fill="#e58f8f"/>
+                    <rect x="3" y="-43" width="2" height="1" fill="#e58f8f"/>
+                    <rect x="-2.5" y="-42.5" width="1" height="1" fill="#8a3b3b"/>
+                    <rect x="-1.5" y="-41.5" width="3" height="1" fill="#8a3b3b"/>
+                    <rect x="1.5" y="-42.5" width="1" height="1" fill="#8a3b3b"/>
                     <rect x="3" y="-44" width="1.5" height="2" fill="#e0b23a"/>
                 </g>
                 <g class="mm-arm">
                     <g class="mm-flower">
                         <rect class="mm-stem" x="8.5" y="-21" width="2" height="20" fill="#4caf50" stroke="#2e7d32" stroke-width="0.5"/>
                         <rect class="mm-leaf" x="10.5" y="-12" width="5" height="2.5" fill="#5cbf60" stroke="#2e7d32" stroke-width="0.5"/>
-                        <g transform="translate(9.5,2)"><g class="mm-bloom">
+                        <g transform="translate(9.5,2) scale(1.35)">
+                            <circle class="mm-glow" r="10" fill="none" stroke="#ffc93c" stroke-width="1.5"/>
+                            <g class="mm-bloom">
                             ${petals}
                             <rect x="-3.5" y="-3.5" width="7" height="7" fill="#7a4a24" stroke="#4e2c12" stroke-width="0.6"/>
                         </g></g>
@@ -71,7 +80,7 @@
     const arm = el.querySelector('.mm-arm');
 
     const state = { x: 0, y: 0, angle: 0, face: 1, ready: false, start: 0 };
-    let raf = 0, stillFrames = 0, tabFocusUntil = 0;
+    let raf = 0, stillFrames = 0, tabFocusUntil = 0, mouse = null;
 
     function scale() { return el.offsetWidth / 80; }
     function headerBottom() {
@@ -92,6 +101,22 @@
         const s = scale();
         const w = 80 * s, h = HEADROOM * s;
         const top = headerBottom();
+
+        // With a mouse, she is the cursor: the sunflower's bloom sits on the
+        // pointer and she stands just off to the side, keeping clear of the edges
+        if (mouse && performance.now() - state.start > 2600) {
+            const reach = REACH * s;
+            const sideX = mouse.x > innerWidth - 120 ? -1 : 1;
+            const sideY = mouse.y > innerHeight - 140 ? -1 : 1;
+            const face = -sideX;
+            const shx = mouse.x + sideX * reach * 0.6, shy = mouse.y + sideY * reach * 0.8;
+            const fx = shx - SHOULDER.x * s * face, fy = shy - SHOULDER.y * s;
+            return {
+                fx: Math.min(Math.max(fx, w * 0.2), innerWidth - w * 0.2),
+                fy: Math.min(Math.max(fy, h + 4), innerHeight - 4),
+                px: mouse.x, py: mouse.y, follow: true
+            };
+        }
 
         // Just after a tab switch: run up under the tab and point at it
         const tab = document.querySelector('.tab-button.active');
@@ -154,7 +179,7 @@
         if (!t) { el.classList.remove('running'); return; }
 
         const s = scale();
-        const k = reduceMotion ? 1 : 0.14;
+        const k = reduceMotion ? 1 : t.follow ? 0.22 : 0.14;
         const dx = (t.fx - state.x) * k, dy = (t.fy - state.y) * k;
         state.x += dx;
         state.y += dy;
@@ -174,6 +199,7 @@
         flip.setAttribute('transform', state.face < 0 ? 'scale(-1,1)' : '');
         arm.setAttribute('transform', `rotate(${state.angle.toFixed(1)} ${SHOULDER.x} ${SHOULDER.y})`);
         el.classList.toggle('running', moving);
+        el.classList.toggle('pointing', !moving);
 
         stillFrames = moving || Math.abs(da) > 0.5 ? 0 : stillFrames + 1;
         if (stillFrames < 8) wake();
@@ -199,6 +225,12 @@
         step();
         // Keep her pointing at the title until the arrival window ends, then let her roam
         setTimeout(wake, 2700);
+    }
+
+    // On computers she follows the mouse; on touch screens she guides by scroll
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        addEventListener('mousemove', e => { mouse = { x: e.clientX, y: e.clientY }; wake(); }, { passive: true });
+        document.addEventListener('mouseout', e => { if (!e.relatedTarget) { mouse = null; wake(); } });
     }
 
     addEventListener('scroll', wake, { passive: true });
