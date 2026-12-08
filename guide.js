@@ -33,7 +33,7 @@
                         <rect x="1" y="-4" width="6" height="4" fill="#111"/>
                     </g>
                     <rect x="-8" y="-37" width="16" height="17" fill="#1f1f2a"/>
-                    <rect x="-3" y="-37" width="6" height="15" fill="#e0284a"/>
+                    <rect x="-3" y="-37" width="6" height="15" fill="#8a5cc7"/>
                     <rect x="-1" y="-30" width="2" height="2" fill="#ffc93c"/>
                     <rect x="-11" y="-36" width="3" height="12" fill="#1f1f2a"/>
                     <rect x="-11" y="-24" width="3" height="3" fill="#c68a62"/>
