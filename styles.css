@@ -832,13 +832,7 @@ a:hover { color: #fff; }
     .callout-bubble::before { border-bottom-color: var(--line); border-right-color: transparent; }
 }
 
-/* Centred hero: photo card in the middle, bio underneath pointing up at it */
-.hero { grid-template-columns: 1fr; justify-items: center; gap: 30px; }
-.hero-card { width: min(420px, 100%); }
-.callout-bubble { max-width: 720px; text-align: center; }
-.callout-bubble::before {
-    left: 50%; top: -20px; transform: translateX(-50%);
-    border-left: 12px solid transparent; border-right: 12px solid transparent;
-    border-bottom: 20px solid var(--line); border-top: 0;
+/* Hero: photo card and bio side by side, centred as a pair (stacked on small screens) */
+@media (min-width: 901px) {
+    .hero { grid-template-columns: minmax(0, 400px) minmax(0, 560px); justify-content: center; gap: 36px; }
 }
-.bubble-hint { text-align: left; display: inline-block; }
