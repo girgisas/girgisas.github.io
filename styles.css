@@ -145,7 +145,7 @@ a:hover { color: var(--ink); }
 .profile h1 { font: 800 clamp(0.95rem, 2vw, 1.25rem)/1.2 var(--sans); letter-spacing: -0.01em; }
 .profile-pills { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px; }
 .profile-pills li {
-    font: 700 11px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.04em;
+    font: 700 14.3px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.04em;
     padding: 6px 8px; background: var(--pink-2); border: 1px solid var(--pink); color: var(--ink);
 }
 
@@ -181,7 +181,7 @@ a:hover { color: var(--ink); }
 }
 .headline {
     margin-top: 2px;
-    font: 800 clamp(0.6rem, 1.3vw, 0.75rem)/1.2 var(--sans); letter-spacing: 0.02em;
+    font: 800 clamp(0.78rem, 1.69vw, 0.975rem)/1.2 var(--sans); letter-spacing: 0.02em;
     background: linear-gradient(90deg, var(--pink-ink), var(--lilac-ink));
     -webkit-background-clip: text; background-clip: text; color: transparent;
 }
