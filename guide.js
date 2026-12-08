@@ -1,6 +1,7 @@
 // Mini me: a pixel Ashley who appears on top of ashley_girgis.exe once the page
 // loads, grows a sunflower, and uses it as a pointer. With a mouse she becomes the
-// cursor, holding the sunflower on the pointer wherever it goes. On touch screens,
+// cursor: the middle of her body sits on the pointer and she holds the sunflower
+// up, tilted the way she is facing. On touch screens,
 // or when the mouse leaves the page, she runs alongside as the reader scrolls or
 // switches tabs and points at whatever window is in view.
 (function () {
@@ -12,7 +13,7 @@
     const SHOULDER = { x: 9.5, y: -34 };
     const FEET = { x: 40, y: 64 };   // feet position inside the 80 x 68 viewBox
     const HEADROOM = 55;             // feet to the top of her hair
-    const REACH = 36;                // shoulder to the centre of the sunflower
+    const MIDDLE = 27;               // feet to the middle of her body
 
     function spriteSVG() {
         let petals = '';
@@ -102,19 +103,12 @@
         const w = 80 * s, h = HEADROOM * s;
         const top = headerBottom();
 
-        // With a mouse, she is the cursor: the sunflower's bloom sits on the
-        // pointer and she stands just off to the side, keeping clear of the edges
+        // With a mouse, she is the cursor: the middle of her body sits on the
+        // pointer and she holds the sunflower up, tilted the way she faces
         if (mouse && performance.now() - state.start > 2600) {
-            const reach = REACH * s;
-            const sideX = mouse.x > innerWidth - 120 ? -1 : 1;
-            const sideY = mouse.y > innerHeight - 140 ? -1 : 1;
-            const face = -sideX;
-            const shx = mouse.x + sideX * reach * 0.6, shy = mouse.y + sideY * reach * 0.8;
-            const fx = shx - SHOULDER.x * s * face, fy = shy - SHOULDER.y * s;
             return {
-                fx: Math.min(Math.max(fx, w * 0.2), innerWidth - w * 0.2),
-                fy: Math.min(Math.max(fy, h + 4), innerHeight - 4),
-                px: mouse.x, py: mouse.y, follow: true
+                fx: mouse.x, fy: mouse.y + MIDDLE * s,
+                px: mouse.x + state.face * 40 * s, py: mouse.y - 120 * s, follow: true
             };
         }
 
@@ -179,7 +173,7 @@
         if (!t) { el.classList.remove('running'); return; }
 
         const s = scale();
-        const k = reduceMotion ? 1 : t.follow ? 0.22 : 0.14;
+        const k = reduceMotion ? 1 : t.follow ? 0.35 : 0.14;
         const dx = (t.fx - state.x) * k, dy = (t.fy - state.y) * k;
         state.x += dx;
         state.y += dy;
@@ -245,8 +239,6 @@
     if ('ResizeObserver' in window) new ResizeObserver(wake).observe(document.querySelector('main'));
 
     document.addEventListener('introdone', appear);
-    document.querySelectorAll('.replay-intro').forEach(btn =>
-        btn.addEventListener('click', () => { state.ready = false; el.classList.remove('shown'); }));
 
     if (document.readyState === 'complete') appear();
     else addEventListener('load', appear);
