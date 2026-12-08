@@ -31,19 +31,33 @@ document.addEventListener('DOMContentLoaded', function() {
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Skill rows open a drawer of related work, certifications and samples
-    function setRowOpen(row, open) {
-        const header = row.querySelector('.skill-header');
-        const drawer = row.querySelector('.drawer');
-        row.classList.toggle('open', open);
+    // Skills inventory: a category opens its skills, a skill shows its proof
+    function setCatOpen(cat, open) {
+        const header = cat.querySelector('.cat-header');
+        cat.classList.toggle('open', open);
         header.setAttribute('aria-expanded', open);
-        header.querySelector('.read-more').firstChild.textContent = open ? 'Close ' : 'Read more ';
-        drawer.hidden = !open;
+        header.querySelector('.read-more').firstChild.textContent = open ? 'Close ' : 'Open ';
+        cat.querySelector('.cat-body').hidden = !open;
     }
 
-    document.querySelectorAll('.skill-row').forEach(row => {
-        row.querySelector('.skill-header').addEventListener('click', () => {
-            setRowOpen(row, !row.classList.contains('open'));
+    function showProof(cat, key) {
+        cat.querySelectorAll('.skill-chip').forEach(chip => {
+            const on = chip.dataset.skill === key;
+            chip.classList.toggle('active', on);
+            chip.setAttribute('aria-pressed', on);
+        });
+        cat.querySelectorAll('.proof').forEach(proof => { proof.hidden = proof.dataset.skill !== key; });
+        cat.querySelector('.proof-empty').hidden = Boolean(key);
+    }
+
+    document.querySelectorAll('.cat').forEach(cat => {
+        cat.querySelector('.cat-header').addEventListener('click', () => {
+            setCatOpen(cat, !cat.classList.contains('open'));
+        });
+        cat.querySelectorAll('.skill-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                showProof(cat, chip.classList.contains('active') ? null : chip.dataset.skill);
+            });
         });
     });
 
@@ -63,7 +77,10 @@ document.addEventListener('DOMContentLoaded', function() {
         const target = document.getElementById(link.dataset.target);
         if (!target) return;
 
-        if (target.classList.contains('skill-row')) setRowOpen(target, true);
+        if (target.classList.contains('cat')) {
+            setCatOpen(target, true);
+            if (link.dataset.skill) showProof(target, link.dataset.skill);
+        }
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
         flash(target);
