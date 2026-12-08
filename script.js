@@ -16,26 +16,58 @@ document.addEventListener('DOMContentLoaded', function() {
         });
 
         if (updateHash) history.replaceState(null, '', '#' + targetTab);
-        window.scrollTo({ top: 0 });
     }
 
     tabButtons.forEach(button => {
-        button.addEventListener('click', () => switchTab(button.dataset.tab, true));
-    });
-
-    // In-page links (hero buttons, brand) that point at a tab
-    document.querySelectorAll('[data-tab-link]').forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            switchTab(this.dataset.tabLink, true);
+        button.addEventListener('click', () => {
+            switchTab(button.dataset.tab, true);
+            window.scrollTo({ top: 0 });
         });
     });
 
-    // Support shareable links like girgisas.github.io/#impact
+    // Shareable links like girgisas.github.io/#impact
     switchTab(location.hash.replace('#', '') || 'about', false);
-    window.addEventListener('hashchange', () => switchTab(location.hash.replace('#', ''), false));
+    window.addEventListener('load', () => window.scrollTo(0, 0));
 
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Skill rows open a drawer of related work, certifications and samples
+    function setRowOpen(row, open) {
+        const header = row.querySelector('.skill-header');
+        const drawer = row.querySelector('.drawer');
+        row.classList.toggle('open', open);
+        header.setAttribute('aria-expanded', open);
+        header.querySelector('.read-more').firstChild.textContent = open ? 'Close ' : 'Read more ';
+        drawer.hidden = !open;
+    }
+
+    document.querySelectorAll('.skill-row').forEach(row => {
+        row.querySelector('.skill-header').addEventListener('click', () => {
+            setRowOpen(row, !row.classList.contains('open'));
+        });
+    });
+
+    // Cross-links: jump to another tab, scroll to the item, and flash it
+    function flash(el) {
+        el.classList.remove('flash');
+        void el.offsetWidth;
+        el.classList.add('flash');
+    }
+
+    document.addEventListener('click', function(e) {
+        const link = e.target.closest('[data-goto]');
+        if (!link) return;
+        e.preventDefault();
+
+        switchTab(link.dataset.goto, true);
+        const target = document.getElementById(link.dataset.target);
+        if (!target) return;
+
+        if (target.classList.contains('skill-row')) setRowOpen(target, true);
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        flash(target);
+    });
 
     // Image modal
     const imageModal = document.getElementById('imageModal');
@@ -51,22 +83,22 @@ document.addEventListener('DOMContentLoaded', function() {
     const projectImages = [
         {
             src: '1. Supervised Machine Learning - Twitter Surveillance System in Python.png',
-            title: 'Twitter surveillance system',
+            title: 'Twitter Surveillance System',
             description: 'Supervised ML in Python classifying COVID-19 vaccine-hesitant tweets, with daily prediction outputs and model performance tracking.'
         },
         {
             src: '2. Climate Change Dashboard constructed using Python_s matplotlib library.png',
-            title: 'Climate change dashboard',
+            title: 'Climate Change Dashboard',
             description: 'Python and matplotlib dashboard of global greenhouse gas emissions, regional CO2 trends, and top per-capita emitters.'
         },
         {
             src: '3. SQL Cleansing and SAS Statistical Analysis of COVID-19 Data.png',
-            title: 'COVID-19 statistical analysis',
+            title: 'COVID-19 Data Analysis',
             description: 'SQL cleansing and SAS correlation analysis of COVID-19 deaths and vaccination rates from the Ontario Open Data Catalogue.'
         },
         {
             src: '4. Data Wrangling Synthetic Medical Records in RapidMiner.png',
-            title: 'Synthetic EMR processing',
+            title: 'Medical Records Processing',
             description: 'RapidMiner pipeline cleaning and grouping synthetic medical records to make them ready for analysis.'
         }
     ];
@@ -104,7 +136,7 @@ document.addEventListener('DOMContentLoaded', function() {
         updateModalContent();
     }
 
-    document.querySelectorAll('.clickable-image').forEach(card => {
+    document.querySelectorAll('.project-card').forEach(card => {
         card.addEventListener('click', () => openModal(Number(card.dataset.index)));
     });
 

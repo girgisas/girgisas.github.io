@@ -4,248 +4,425 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ashley Girgis, MHI</title>
-    <meta name="description" content="Ashley Girgis, MHI. Product, program and data & AI leader in health. Led a $49M national health data platform across 100+ organizations.">
+    <meta name="description" content="Ashley Girgis, MHI. Product, program, and data & AI leader in health. Led a $49M national health data platform across 100+ organizations.">
     <meta property="og:title" content="Ashley Girgis, MHI">
-    <meta property="og:description" content="Product, program and data & AI leader in health.">
+    <meta property="og:description" content="Product, program, and data & AI leader in health.">
     <meta property="og:image" content="ashley.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header class="site-header">
-        <div class="wrap header-inner">
-            <a href="#about" class="brand" data-tab-link="about">
-                <span class="brand-mark">AG</span>
-                <span class="brand-name">Ashley Girgis</span>
-            </a>
-            <nav class="tabs" aria-label="Sections">
-                <button class="tab-button active" data-tab="about">About</button>
-                <button class="tab-button" data-tab="impact">Impact</button>
-                <button class="tab-button" data-tab="samples">Samples</button>
-                <button class="tab-button" data-tab="contact">Contact</button>
-            </nav>
-        </div>
+    <header class="toolbar-wrap">
+        <nav class="tab-navigation" aria-label="Sections">
+            <button class="tab-button active" data-tab="about">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                <span>About</span>
+            </button>
+            <button class="tab-button" data-tab="impact">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <span>Impact</span>
+            </button>
+            <button class="tab-button" data-tab="samples">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0L19.2 12l-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+                <span>Samples</span>
+            </button>
+            <button class="tab-button" data-tab="contact">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.89 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                <span>Contact</span>
+            </button>
+        </nav>
     </header>
 
-    <main>
-        <!-- ═══════════ ABOUT ═══════════ -->
+    <main class="max-width">
+
+        <!-- ═══════════════════ ABOUT ═══════════════════ -->
         <section id="about" class="tab-content active">
-            <div class="wrap hero">
-                <div class="hero-text">
-                    <p class="eyebrow">Health data · AI · Product &amp; Programs</p>
-                    <h1>I turn ambitious health data and AI initiatives into <em>programs that deliver.</em></h1>
-                    <p class="lede">Seven years in health informatics across research, hospital, and commercial settings. Most recently, I led the $49M federally funded initiative behind Canada's first federated health AI platform, building it with and for a national network of 100+ organizations.</p>
-                    <div class="hero-actions">
-                        <a href="#impact" class="btn btn-primary" data-tab-link="impact">See selected work</a>
-                        <a href="#contact" class="btn btn-ghost" data-tab-link="contact">Start a conversation</a>
+
+            <div class="hero">
+                <div class="window hero-card">
+                    <div class="title-bar"><span>ashley_girgis.exe</span><span class="controls" aria-hidden="true">_ [] x</span></div>
+                    <div class="window-body profile">
+                        <img src="ashley.jpg" alt="Ashley Girgis" class="headshot">
+                        <h1>Ashley Girgis, MHI</h1>
+                        <p class="title">Product · Program · Data &amp; AI Leader in Health</p>
+                        <ul class="profile-pills">
+                            <li>Health Informatics</li>
+                            <li>Women in Data</li>
+                            <li>Responsible AI</li>
+                        </ul>
                     </div>
                 </div>
-                <figure class="hero-portrait">
-                    <div class="portrait-frame"><img src="ashley.jpg" alt="Portrait of Ashley Girgis"></div>
-                    <figcaption>Ashley Girgis, MHI<br><span>Greater Toronto Area</span></figcaption>
-                </figure>
-            </div>
 
-            <div class="wrap">
-                <dl class="stats">
-                    <div class="stat"><dt>$49M</dt><dd>national health data &amp; AI initiative led</dd></div>
-                    <div class="stat"><dt>0 → 100+</dt><dd>partner organizations, network built from the ground up</dd></div>
-                    <div class="stat"><dt>10M+</dt><dd>patient records under one data strategy</dd></div>
-                    <div class="stat"><dt>10,000+</dt><dd>publications a month screened with evaluated AI</dd></div>
-                </dl>
-            </div>
-
-            <div class="wrap section">
-                <div class="section-head">
-                    <p class="kicker">01</p>
-                    <h2>Where I add value</h2>
-                </div>
-                <div class="practice-grid">
-                    <article class="practice">
-                        <h3>Product strategy &amp; roadmaps</h3>
-                        <p>Turning user needs, evidence, and funder priorities into a clear vision, a sequenced roadmap, and the metrics that show it is working.</p>
-                        <p class="proof">Owned the roadmap for a pan-Canadian privacy-by-design data platform and its first common measurement framework.</p>
-                    </article>
-                    <article class="practice">
-                        <h3>Program &amp; portfolio delivery</h3>
-                        <p>Scope, budgets, vendors, risks, and dependencies across many organizations, with executives kept aligned and decisions tracked to closure.</p>
-                        <p class="proof">Ran 5+ technical workstreams and SOW budgets for 20+ partner organizations.</p>
-                    </article>
-                    <article class="practice">
-                        <h3>Data &amp; AI governance</h3>
-                        <p>Interoperability, privacy, and responsible AI built in from the start, so data can be shared and models can be trusted.</p>
-                        <p class="proof">Brought 20 multi-site projects onto OMOP CDM; designed the AI evaluation method published in JMIR.</p>
-                    </article>
-                    <article class="practice">
-                        <h3>Process improvement &amp; AI automation</h3>
-                        <p>Mapping how work actually flows, removing waste, then automating what is left with modern AI tools.</p>
-                        <p class="proof">Lean Six Sigma trained; builds Claude Code pipelines that run recurring reporting and research.</p>
-                    </article>
+                <div class="callout-bubble">
+                    <span class="sparkle s1" aria-hidden="true">✦</span>
+                    <span class="sparkle s2" aria-hidden="true">✦</span>
+                    <p class="bubble-hello">Hi, welcome in!</p>
+                    <p>I turn ambitious health data and AI initiatives into programs that deliver. Over seven years in research, hospital, and commercial settings, and most recently I led the <strong>$49M</strong> initiative behind Canada's first federated health AI platform, built with and for a network of <strong>100+ organizations</strong>.</p>
+                    <p class="bubble-hint">Tip: click any row under <strong>Technical Background</strong> to see where I've used it.</p>
                 </div>
             </div>
 
-            <div class="wrap section">
-                <div class="section-head">
-                    <p class="kicker">02</p>
-                    <h2>How I work</h2>
-                </div>
-                <ol class="method">
-                    <li><span class="step">Diagnose</span><p>Listen to users, partners, and leadership. Map the current state and name the real constraint.</p></li>
-                    <li><span class="step">Design</span><p>Define the outcome, the measures of success, and what is deliberately out of scope.</p></li>
-                    <li><span class="step">Deliver</span><p>Structure the work into workstreams, owners, and cadences that hold up under pressure.</p></li>
-                    <li><span class="step">Embed</span><p>Guidance, training, and feedback loops so the change sticks after go-live.</p></li>
-                </ol>
+            <dl class="stats">
+                <div class="stat"><dt>$49M</dt><dd>national health data &amp; AI initiative led</dd></div>
+                <div class="stat"><dt>0 → 100+</dt><dd>partner organizations, network built from scratch</dd></div>
+                <div class="stat"><dt>10M+</dt><dd>patient records under one data strategy</dd></div>
+                <div class="stat"><dt>10K+</dt><dd>publications a month screened with evaluated AI</dd></div>
+            </dl>
+
+            <div class="window whats-new">
+                <div class="title-bar"><span>what's_new.txt</span><span class="controls" aria-hidden="true">_ [] x</span></div>
+                <ul class="window-body new-list">
+                    <li><span class="new-tag">Cert</span><span><strong>Lean Six Sigma White Belt</strong>, Ops Focus (Nov 2026)</span></li>
+                    <li><span class="new-tag">Standards</span><span><strong>Member, ISO/TC 215</strong>, the international committee for health informatics standards</span></li>
+                    <li><span class="new-tag">Mentor</span><span><strong>AI Mentor</strong>, Women in AI 2026 Hackathon</span></li>
+                    <li><span class="new-tag">Building</span><span><strong>AI agents with Claude Code</strong> for reporting, research, and literature scanning. <a href="#" data-goto="impact" data-target="case-agents">See how →</a></span></li>
+                </ul>
             </div>
 
-            <div class="wrap section">
-                <div class="section-head">
-                    <p class="kicker">03</p>
-                    <h2>Toolkit</h2>
-                </div>
-                <div class="toolkit">
-                    <div class="tool-group">
-                        <h3>Delivery &amp; process</h3>
-                        <p>Agile, Scrum, Kanban · project charters · risk registers · Gantt · Jira · Confluence · Miro · BPMN · Lean · co-design · RFPs &amp; SOWs</p>
-                    </div>
-                    <div class="tool-group">
-                        <h3>Data &amp; interoperability</h3>
-                        <p>OMOP CDM · HL7 FHIR · FAIR principles · DAMA data governance · data dictionaries · ETL · SQL · PHIPA · privacy by design</p>
-                    </div>
-                    <div class="tool-group">
-                        <h3>AI &amp; analytics</h3>
-                        <p>LLM evaluation · RAG · Claude Code · GPT · Gemini · federated learning (Flower) · Python · scikit-learn · PyTorch · Tableau · Power BI · responsible AI</p>
-                    </div>
-                    <div class="tool-group">
-                        <h3>Clinical systems</h3>
-                        <p>Epic EHR go-live · clinical workflows · ServiceNow · SaMD · change management · learning health systems</p>
-                    </div>
-                </div>
-            </div>
+            <div class="window skills-window">
+                <div class="title-bar title-bar-lg"><h2>Technical Background</h2><span class="controls" aria-hidden="true">_ [] x</span></div>
+                <div class="window-body skills-section">
 
-            <div class="wrap section">
-                <div class="now">
-                    <p class="kicker">Lately</p>
-                    <ul>
-                        <li><strong>Lean Six Sigma White Belt</strong>, Ops Focus (Nov 2026)</li>
-                        <li><strong>Member, ISO/TC 215</strong>, the international committee for health informatics standards</li>
-                        <li><strong>AI Mentor</strong>, Women in AI 2026 Hackathon</li>
-                        <li><strong>Building AI agents</strong> with Claude Code for reporting, research, and literature scanning</li>
-                    </ul>
+                    <!-- Product, Program & Process -->
+                    <div class="skill-row" id="skill-program">
+                        <button class="skill-header" aria-expanded="false" aria-controls="drawer-program">
+                            <h3>Product, Program &amp; Process</h3>
+                            <span class="skill-tags">
+                                <span class="skill-tag">Product Roadmaps</span><span class="skill-tag">Agile &amp; Scrum</span><span class="skill-tag">Kanban</span><span class="skill-tag">Risk Registers</span><span class="skill-tag">RFPs &amp; SOWs</span><span class="skill-tag">Jira</span><span class="skill-tag">Confluence</span><span class="skill-tag">Miro</span><span class="skill-tag">BPMN</span><span class="skill-tag">Lean</span><span class="skill-tag">Co-design</span>
+                            </span>
+                            <span class="read-more">Read more <b>+</b></span>
+                        </button>
+                        <div class="drawer" id="drawer-program" hidden>
+                            <div class="drawer-col">
+                                <h4>Where I used it</h4>
+                                <ul>
+                                    <li><a href="#" data-goto="impact" data-target="case-dhdp">Owned the roadmap and 5+ workstreams for a $49M national platform</a></li>
+                                    <li><a href="#" data-goto="impact" data-target="case-fund">Designed and ran a $25M fund with 200+ organizations</a></li>
+                                    <li><a href="#" data-goto="impact" data-target="case-shoppers">Triaged scope against a fixed go-live at Shoppers Drug Mart</a></li>
+                                </ul>
+                            </div>
+                            <div class="drawer-col">
+                                <h4>AI-augmented</h4>
+                                <ul><li><a href="#" data-goto="impact" data-target="case-agents">Claude Code pipeline that turns spreadsheets into budget reports</a></li></ul>
+                                <h4>Certifications</h4>
+                                <ul>
+                                    <li><a href="#" data-goto="samples" data-target="cert-lss">Lean Six Sigma White Belt</a></li>
+                                    <li><a href="#" data-goto="samples" data-target="cert-eidm">Evidence-Informed Decision Making</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Architecture -->
+                    <div class="skill-row" id="skill-data">
+                        <button class="skill-header" aria-expanded="false" aria-controls="drawer-data">
+                            <h3>Data Architecture &amp; Interoperability</h3>
+                            <span class="skill-tags">
+                                <span class="skill-tag">OMOP CDM</span><span class="skill-tag">HL7 FHIR</span><span class="skill-tag">FAIR Principles</span><span class="skill-tag">SQL</span><span class="skill-tag">Relational Databases</span><span class="skill-tag">ETL</span><span class="skill-tag">Data Dictionaries</span><span class="skill-tag">ERDs</span><span class="skill-tag">ICD-10-CA &amp; SNOMED CT</span>
+                            </span>
+                            <span class="read-more">Read more <b>+</b></span>
+                        </button>
+                        <div class="drawer" id="drawer-data" hidden>
+                            <div class="drawer-col">
+                                <h4>Where I used it</h4>
+                                <ul>
+                                    <li><a href="#" data-goto="impact" data-target="case-dhdp">Brought 20 multi-site projects onto OMOP CDM and wrote the partner guidance</a></li>
+                                    <li><a href="#" data-goto="impact" data-target="case-fund">Surfaced 40M data points for a national data commons</a></li>
+                                </ul>
+                            </div>
+                            <div class="drawer-col">
+                                <h4>Samples</h4>
+                                <ul>
+                                    <li><a href="#" data-goto="samples" data-target="sample-emr">Synthetic EMR data wrangling</a></li>
+                                    <li><a href="#" data-goto="samples" data-target="sample-covid">SQL cleansing of COVID-19 data</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Science -->
+                    <div class="skill-row" id="skill-analytics">
+                        <button class="skill-header" aria-expanded="false" aria-controls="drawer-analytics">
+                            <h3>Data Science &amp; Analytics</h3>
+                            <span class="skill-tags">
+                                <span class="skill-tag">Python</span><span class="skill-tag">Pandas</span><span class="skill-tag">NumPy</span><span class="skill-tag">Matplotlib</span><span class="skill-tag">R</span><span class="skill-tag">SAS</span><span class="skill-tag">Tableau</span><span class="skill-tag">Power BI</span><span class="skill-tag">MicroStrategy</span><span class="skill-tag">Statistics</span><span class="skill-tag">Dashboards</span>
+                            </span>
+                            <span class="read-more">Read more <b>+</b></span>
+                        </button>
+                        <div class="drawer" id="drawer-analytics" hidden>
+                            <div class="drawer-col">
+                                <h4>Where I used it</h4>
+                                <ul>
+                                    <li><a href="#" data-goto="impact" data-target="case-shoppers">Rebuilt an executive dashboard that turned funnel data into stories</a></li>
+                                    <li><a href="#" data-goto="impact" data-target="case-uhn">Ticket analytics that sent help to the hospital units that needed it most</a></li>
+                                    <li><a href="#" data-goto="impact" data-target="case-dhdp">Wrote the network's first common measurement framework</a></li>
+                                </ul>
+                            </div>
+                            <div class="drawer-col">
+                                <h4>Samples</h4>
+                                <ul>
+                                    <li><a href="#" data-goto="samples" data-target="sample-climate">Climate change dashboard in Python</a></li>
+                                    <li><a href="#" data-goto="samples" data-target="sample-covid">COVID-19 statistical analysis in SAS</a></li>
+                                </ul>
+                                <h4>Certifications</h4>
+                                <ul>
+                                    <li><a href="#" data-goto="samples" data-target="cert-sas">SAS Programming Essentials</a></li>
+                                    <li><a href="#" data-goto="samples" data-target="cert-ai4ph">AI for Public Health (Data Visualization &amp; Storytelling)</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Machine Learning -->
+                    <div class="skill-row" id="skill-ml">
+                        <button class="skill-header" aria-expanded="false" aria-controls="drawer-ml">
+                            <h3>Machine Learning</h3>
+                            <span class="skill-tags">
+                                <span class="skill-tag">scikit-learn</span><span class="skill-tag">PyTorch</span><span class="skill-tag">TensorFlow</span><span class="skill-tag">Federated Learning (Flower)</span><span class="skill-tag">Supervised &amp; Unsupervised</span><span class="skill-tag">NLP</span><span class="skill-tag">Model Evaluation</span><span class="skill-tag">ML Observability</span>
+                            </span>
+                            <span class="read-more">Read more <b>+</b></span>
+                        </button>
+                        <div class="drawer" id="drawer-ml" hidden>
+                            <div class="drawer-col">
+                                <h4>Where I used it</h4>
+                                <ul>
+                                    <li><a href="#" data-goto="impact" data-target="case-nccmt">Compared ML and LLMs with human reviewers using F1 and confusion matrices</a></li>
+                                    <li><a href="#" data-goto="impact" data-target="case-dhdp">Federated AI with Flower across partner sites</a></li>
+                                    <li><a href="#" data-goto="impact" data-target="community-wai">1st place, Women in AI Hackathon: predicting pre-eclampsia risk</a></li>
+                                </ul>
+                            </div>
+                            <div class="drawer-col">
+                                <h4>Samples</h4>
+                                <ul><li><a href="#" data-goto="samples" data-target="sample-twitter">Twitter surveillance model in Python</a></li></ul>
+                                <h4>Certifications</h4>
+                                <ul>
+                                    <li><a href="#" data-goto="samples" data-target="cert-ml">Machine Learning Specialization (Stanford · DeepLearning.AI)</a></li>
+                                    <li><a href="#" data-goto="samples" data-target="cert-arize">ML Observability Fundamentals (Arize AI)</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Generative AI -->
+                    <div class="skill-row" id="skill-genai">
+                        <button class="skill-header" aria-expanded="false" aria-controls="drawer-genai">
+                            <h3>Generative AI &amp; Agents</h3>
+                            <span class="skill-tags">
+                                <span class="skill-tag">Claude Code</span><span class="skill-tag">AI Agents</span><span class="skill-tag">LLM Evaluation</span><span class="skill-tag">RAG</span><span class="skill-tag">Prompt Design</span><span class="skill-tag">GPT</span><span class="skill-tag">Gemini</span><span class="skill-tag">Claude</span><span class="skill-tag">Llama</span><span class="skill-tag">Hugging Face</span>
+                            </span>
+                            <span class="read-more">Read more <b>+</b></span>
+                        </button>
+                        <div class="drawer" id="drawer-genai" hidden>
+                            <div class="drawer-col">
+                                <h4>Where I used it</h4>
+                                <ul>
+                                    <li><a href="#" data-goto="impact" data-target="case-nccmt">Evaluated GPT, Gemini, and Llama for evidence screening (published in JMIR)</a></li>
+                                    <li><a href="#" data-goto="impact" data-target="talks">Ran a ChatGPT &amp; AI tools workshop at NCCMT</a></li>
+                                </ul>
+                            </div>
+                            <div class="drawer-col">
+                                <h4>AI-augmented</h4>
+                                <ul><li><a href="#" data-goto="impact" data-target="case-agents">Daily Claude Code agents for research, reporting, and communications</a></li></ul>
+                                <h4>Certifications</h4>
+                                <ul><li><a href="#" data-goto="samples" data-target="cert-genai">Generative AI Essentials (McMaster)</a></li></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Responsible AI -->
+                    <div class="skill-row" id="skill-rai">
+                        <button class="skill-header" aria-expanded="false" aria-controls="drawer-rai">
+                            <h3>Responsible AI &amp; Governance</h3>
+                            <span class="skill-tags">
+                                <span class="skill-tag">Privacy by Design</span><span class="skill-tag">PHIPA</span><span class="skill-tag">DAMA Data Governance</span><span class="skill-tag">Health Equity</span><span class="skill-tag">Model Bias</span><span class="skill-tag">Data Sovereignty</span><span class="skill-tag">AI Ethics</span><span class="skill-tag">Standards (ISO/TC 215)</span>
+                            </span>
+                            <span class="read-more">Read more <b>+</b></span>
+                        </button>
+                        <div class="drawer" id="drawer-rai" hidden>
+                            <div class="drawer-col">
+                                <h4>Where I used it</h4>
+                                <ul>
+                                    <li><a href="#" data-goto="impact" data-target="case-dhdp">Privacy-by-design platform for 10M+ patient records</a></li>
+                                    <li><a href="#" data-goto="impact" data-target="community-iso">Contributing to international health informatics standards</a></li>
+                                    <li><a href="#" data-goto="impact" data-target="talks">Talks on AI ethics at Halton Healthcare and McMaster</a></li>
+                                </ul>
+                            </div>
+                            <div class="drawer-col">
+                                <h4>Certifications</h4>
+                                <ul>
+                                    <li><a href="#" data-goto="samples" data-target="cert-ai4ph">AI for Public Health (Critical AI, Measuring Equity)</a></li>
+                                    <li><a href="#" data-goto="samples" data-target="cert-tcps">TCPS 2: CORE research ethics</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EHR -->
+                    <div class="skill-row" id="skill-ehr">
+                        <button class="skill-header" aria-expanded="false" aria-controls="drawer-ehr">
+                            <h3>EHR &amp; Clinical Systems</h3>
+                            <span class="skill-tags">
+                                <span class="skill-tag">Epic EHR</span><span class="skill-tag">Epic Cadence &amp; Ambulatory</span><span class="skill-tag">Clinical Workflows</span><span class="skill-tag">Go-Live Support</span><span class="skill-tag">Change Management</span><span class="skill-tag">ServiceNow</span><span class="skill-tag">SaMD</span><span class="skill-tag">Learning Health Systems</span>
+                            </span>
+                            <span class="read-more">Read more <b>+</b></span>
+                        </button>
+                        <div class="drawer" id="drawer-ehr" hidden>
+                            <div class="drawer-col">
+                                <h4>Where I used it</h4>
+                                <ul>
+                                    <li><a href="#" data-goto="impact" data-target="case-uhn">Led 100+ support staff through Epic go-live at Toronto General</a></li>
+                                    <li><a href="#" data-goto="impact" data-target="case-shoppers">Assessed Software as a Medical Device for digital pharmacy</a></li>
+                                </ul>
+                            </div>
+                            <div class="drawer-col">
+                                <h4>Education</h4>
+                                <ul><li><a href="#" data-goto="samples" data-target="edu">Master of Health Informatics, University of Toronto</a></li></ul>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </section>
 
-        <!-- ═══════════ IMPACT ═══════════ -->
+        <!-- ═══════════════════ IMPACT ═══════════════════ -->
         <section id="impact" class="tab-content">
-            <div class="wrap page-intro">
-                <p class="eyebrow">Selected work</p>
-                <h1>Impact</h1>
-                <p class="lede">Each project started out ambiguous, involved many stakeholders, and was measured by whether people actually used the result.</p>
+            <div class="page-head">
+                <h2>Impact</h2>
+                <p>Selected work, in challenge → action → outcome form. Each one was ambiguous at the start, involved many stakeholders, and counted only if people actually used the result.</p>
             </div>
 
-            <div class="wrap cases">
-                <article class="case">
-                    <header class="case-head">
-                        <p class="case-meta">Terry Fox Research Institute · 2024–2026</p>
-                        <h2>Canada's first federated health AI platform</h2>
+            <div class="cases">
+                <article class="window case" id="case-dhdp">
+                    <div class="title-bar"><span>Terry Fox Research Institute · 2024–2026</span><span class="controls" aria-hidden="true">_ [] x</span></div>
+                    <div class="window-body">
+                        <h3>Canada's first federated health AI platform</h3>
                         <p class="case-role">Data Product Owner · Program Manager &amp; Partnerships Developer</p>
-                    </header>
-                    <div class="case-body">
-                        <div><h4>Challenge</h4><p>A $49M federally funded platform with a team of three, no partner network, and a year-long gap in executive leadership.</p></div>
-                        <div><h4>What I did</h4><p>Secured government approval, then covered the leadership gap as primary liaison to the President, funder, and Executive Committee. Owned the product vision and roadmap, ran 5+ technical workstreams (data ETL, cloud security, AI, UI/UX), and brought 20 multi-site projects onto OMOP CDM.</p></div>
-                        <div><h4>Outcome</h4><p>Grew the network from 0 to 100+ organizations covering 10M+ patient records, set up the first common measurement framework, and staged a live demo for 500+ researchers.</p></div>
+                        <div class="case-grid">
+                            <div><h4>Challenge</h4><p>A $49M federally funded platform with a team of three, no partner network, and a year-long gap in executive leadership.</p></div>
+                            <div><h4>What I did</h4><p>Secured government approval, then covered the leadership gap as primary liaison to the President, funder, and Executive Committee. Owned the product vision and roadmap, ran 5+ technical workstreams (data ETL, cloud security, AI, UI/UX), and brought 20 multi-site projects onto OMOP CDM.</p></div>
+                            <div class="outcome"><h4>Outcome</h4><p>Network grown from 0 to 100+ organizations covering 10M+ patient records, the first common measurement framework, and a live demo for 500+ researchers.</p></div>
+                        </div>
+                        <div class="case-foot">
+                            <span class="chip-label">Skills:</span>
+                            <a href="#" class="chip" data-goto="about" data-target="skill-program">Product &amp; Program</a>
+                            <a href="#" class="chip" data-goto="about" data-target="skill-data">Interoperability</a>
+                            <a href="#" class="chip" data-goto="about" data-target="skill-rai">Governance</a>
+                            <a class="ext" href="https://www.dhdp.ca/" target="_blank" rel="noopener">dhdp.ca ↗</a>
+                        </div>
                     </div>
-                    <a class="case-link" href="https://www.dhdp.ca/" target="_blank" rel="noopener">dhdp.ca ↗</a>
                 </article>
 
-                <article class="case">
-                    <header class="case-head">
-                        <p class="case-meta">Terry Fox Research Institute · 2025</p>
-                        <h2>$25M Digital Health Innovation Fund</h2>
+                <article class="window case" id="case-fund">
+                    <div class="title-bar"><span>Terry Fox Research Institute · 2025</span><span class="controls" aria-hidden="true">_ [] x</span></div>
+                    <div class="window-body">
+                        <h3>$25M Digital Health Innovation Fund</h3>
                         <p class="case-role">Design, launch, and execution</p>
-                    </header>
-                    <div class="case-body">
-                        <div><h4>Challenge</h4><p>Get hospitals, SMEs, and industry to share multi-modal data and co-invest in AI projects.</p></div>
-                        <div><h4>What I did</h4><p>Designed the Request for Applications end to end: scope, intake, review cycles, matchmaking, and onboarding. Engaged 100+ executives across the public and private health sectors.</p></div>
-                        <div><h4>Outcome</h4><p>200+ organizations engaged and 40M data points surfaced for the data commons.</p></div>
+                        <div class="case-grid">
+                            <div><h4>Challenge</h4><p>Get hospitals, SMEs, and industry to share multi-modal data and co-invest in AI projects.</p></div>
+                            <div><h4>What I did</h4><p>Designed the Request for Applications end to end: scope, intake, review cycles, matchmaking, and onboarding. Engaged 100+ executives across the public and private health sectors.</p></div>
+                            <div class="outcome"><h4>Outcome</h4><p>200+ organizations engaged and 40M data points surfaced for the data commons.</p></div>
+                        </div>
+                        <div class="case-foot">
+                            <span class="chip-label">Skills:</span>
+                            <a href="#" class="chip" data-goto="about" data-target="skill-program">Product &amp; Program</a>
+                            <a href="#" class="chip" data-goto="about" data-target="skill-data">Data</a>
+                            <a class="ext" href="https://www.dhdp.ca/funding-opportunities/digitalhealthinnovationfund" target="_blank" rel="noopener">The fund ↗</a>
+                        </div>
                     </div>
-                    <a class="case-link" href="https://www.dhdp.ca/funding-opportunities/digitalhealthinnovationfund" target="_blank" rel="noopener">The fund ↗</a>
                 </article>
 
-                <article class="case">
-                    <header class="case-head">
-                        <p class="case-meta">National Collaborating Centre for Methods and Tools · 2024–2025</p>
-                        <h2>Evaluating AI for evidence screening</h2>
+                <article class="window case" id="case-nccmt">
+                    <div class="title-bar"><span>National Collaborating Centre for Methods and Tools · 2024–2025</span><span class="controls" aria-hidden="true">_ [] x</span></div>
+                    <div class="window-body">
+                        <h3>Evaluating AI for evidence screening</h3>
                         <p class="case-role">AI Evaluation Specialist</p>
-                    </header>
-                    <div class="case-body">
-                        <div><h4>Challenge</h4><p>A national evidence registry with more literature each month than reviewers could screen.</p></div>
-                        <div><h4>What I did</h4><p>Built the evaluation method comparing GPT, Gemini, and Llama with human reviewers and traditional ML (accuracy, F1, confusion matrices, compute cost). Improved performance with RAG and prompt design, then wrote the plain-language guidance that non-technical teams used.</p></div>
-                        <div><h4>Outcome</h4><p>AI-assisted screening of 10,000+ publications a month, published in JMIR (2025).</p></div>
-                    </div>
-                    <a class="case-link" href="https://www.jmir.org/2025/1/e69700" target="_blank" rel="noopener">Read in JMIR ↗</a>
-                </article>
-
-                <article class="case">
-                    <header class="case-head">
-                        <p class="case-meta">Shoppers Drug Mart, Digital Health · 2023</p>
-                        <h2>Digital pharmacy product &amp; executive insight</h2>
-                        <p class="case-role">Digital Product Analyst</p>
-                    </header>
-                    <div class="case-body">
-                        <div><h4>Challenge</h4><p>A fixed go-live deadline, more requests than capacity, and leaders who needed clearer data.</p></div>
-                        <div><h4>What I did</h4><p>Turned user research into end-to-end journeys and requirements, assessed SaMD and competitors for new opportunities, and triaged scope with business, data, and UX teams.</p></div>
-                        <div><h4>Outcome</h4><p>A rebuilt executive dashboard that turned funnel analytics into clear stories for leadership decisions.</p></div>
+                        <div class="case-grid">
+                            <div><h4>Challenge</h4><p>A national evidence registry with more new literature each month than reviewers could screen.</p></div>
+                            <div><h4>What I did</h4><p>Built the evaluation method comparing GPT, Gemini, and Llama with human reviewers and traditional ML (accuracy, F1, confusion matrices, compute cost). Improved performance with RAG and prompt design, then wrote the plain-language guidance that non-technical teams used.</p></div>
+                            <div class="outcome"><h4>Outcome</h4><p>AI-assisted screening of 10,000+ publications a month, published in JMIR (2025).</p></div>
+                        </div>
+                        <div class="case-foot">
+                            <span class="chip-label">Skills:</span>
+                            <a href="#" class="chip" data-goto="about" data-target="skill-genai">Generative AI</a>
+                            <a href="#" class="chip" data-goto="about" data-target="skill-ml">Machine Learning</a>
+                            <a class="ext" href="https://www.jmir.org/2025/1/e69700" target="_blank" rel="noopener">Read in JMIR ↗</a>
+                        </div>
                     </div>
                 </article>
 
-                <article class="case">
-                    <header class="case-head">
-                        <p class="case-meta">University Health Network · 2022</p>
-                        <h2>Epic go-live at Toronto General Hospital</h2>
-                        <p class="case-role">Epic Go-Live Lead</p>
-                    </header>
-                    <div class="case-body">
-                        <div><h4>Challenge</h4><p>Moving UHN's largest hospital from paper to digital charting overnight.</p></div>
-                        <div><h4>What I did</h4><p>Coordinated 100+ support staff on the floor, escalated patient safety issues, and used ticket analytics to send help to the units that needed it most.</p></div>
-                        <div><h4>Outcome</h4><p>Faster ticket resolution, and a lesson I still apply: a system that works technically is not yet ready for people, so support needs the same resourcing as the build.</p></div>
-                    </div>
-                    <a class="case-link" href="https://www.uhn.ca/corporate/News/Pages/Synapse_implementation_means_we_have_entered_new_generation_at_UHN.aspx" target="_blank" rel="noopener">About Synapse ↗</a>
-                </article>
-
-                <article class="case case-accent">
-                    <header class="case-head">
-                        <p class="case-meta">Independent · 2026</p>
-                        <h2>AI-augmented operations</h2>
+                <article class="window case case-highlight" id="case-agents">
+                    <div class="title-bar"><span>Independent · 2026</span><span class="controls" aria-hidden="true">_ [] x</span></div>
+                    <div class="window-body">
+                        <h3>AI-augmented operations with Claude Code ✦</h3>
                         <p class="case-role">Builder</p>
-                    </header>
-                    <div class="case-body">
-                        <div><h4>Challenge</h4><p>Hours lost each week to repetitive reporting, research, and admin.</p></div>
-                        <div><h4>What I did</h4><p>Designed and built Claude Code pipelines and daily agents that collect data, draft communications, scan new literature, and turn spreadsheets into budget reports.</p></div>
-                        <div><h4>Outcome</h4><p>Recurring work now runs automatically and comes to me for review, which is the same human-in-the-loop model I recommend to teams.</p></div>
+                        <div class="case-grid">
+                            <div><h4>Challenge</h4><p>Hours lost each week to repetitive reporting, research, and admin.</p></div>
+                            <div><h4>What I did</h4><p>Designed and built Claude Code pipelines and daily agents that collect data, draft communications, scan new literature, and turn spreadsheets into budget reports.</p></div>
+                            <div class="outcome"><h4>Outcome</h4><p>Recurring work now runs automatically and comes to me for review, which is the same human-in-the-loop model I recommend to teams.</p></div>
+                        </div>
+                        <div class="case-foot">
+                            <span class="chip-label">Skills:</span>
+                            <a href="#" class="chip" data-goto="about" data-target="skill-genai">Generative AI &amp; Agents</a>
+                            <a href="#" class="chip" data-goto="about" data-target="skill-program">Process</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="window case" id="case-shoppers">
+                    <div class="title-bar"><span>Shoppers Drug Mart, Digital Health · 2023</span><span class="controls" aria-hidden="true">_ [] x</span></div>
+                    <div class="window-body">
+                        <h3>Digital pharmacy product &amp; executive insight</h3>
+                        <p class="case-role">Digital Product Analyst</p>
+                        <div class="case-grid">
+                            <div><h4>Challenge</h4><p>A fixed go-live deadline, more requests than capacity, and leaders who needed clearer data.</p></div>
+                            <div><h4>What I did</h4><p>Turned user research into end-to-end journeys and requirements, assessed SaMD and competitors for new opportunities, and triaged scope with business, data, and UX teams.</p></div>
+                            <div class="outcome"><h4>Outcome</h4><p>A rebuilt executive dashboard that turned funnel analytics into clear stories for leadership decisions.</p></div>
+                        </div>
+                        <div class="case-foot">
+                            <span class="chip-label">Skills:</span>
+                            <a href="#" class="chip" data-goto="about" data-target="skill-analytics">Analytics</a>
+                            <a href="#" class="chip" data-goto="about" data-target="skill-program">Product</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="window case" id="case-uhn">
+                    <div class="title-bar"><span>University Health Network · 2022</span><span class="controls" aria-hidden="true">_ [] x</span></div>
+                    <div class="window-body">
+                        <h3>Epic go-live at Toronto General Hospital</h3>
+                        <p class="case-role">Epic Go-Live Lead</p>
+                        <div class="case-grid">
+                            <div><h4>Challenge</h4><p>Moving UHN's largest hospital from paper to digital charting overnight.</p></div>
+                            <div><h4>What I did</h4><p>Coordinated 100+ support staff on the floor, escalated patient safety issues, and used ticket analytics to send help to the units that needed it most.</p></div>
+                            <div class="outcome"><h4>Outcome</h4><p>Faster ticket resolution, and a lesson I still apply: a system that works technically is not yet ready for people, so support needs the same resourcing as the build.</p></div>
+                        </div>
+                        <div class="case-foot">
+                            <span class="chip-label">Skills:</span>
+                            <a href="#" class="chip" data-goto="about" data-target="skill-ehr">EHR &amp; Clinical</a>
+                            <a href="#" class="chip" data-goto="about" data-target="skill-analytics">Analytics</a>
+                            <a class="ext" href="https://www.uhn.ca/corporate/News/Pages/Synapse_implementation_means_we_have_entered_new_generation_at_UHN.aspx" target="_blank" rel="noopener">About Synapse ↗</a>
+                        </div>
                     </div>
                 </article>
             </div>
 
-            <div class="wrap section">
-                <div class="section-head">
-                    <p class="kicker">Community</p>
-                    <h2>Leadership beyond the job</h2>
-                </div>
-                <div class="community">
-                    <div class="community-item">
+            <div class="window">
+                <div class="title-bar title-bar-lg"><h2>Leadership &amp; Community</h2><span class="controls" aria-hidden="true">_ [] x</span></div>
+                <div class="window-body community">
+                    <div class="community-item" id="community-wai">
                         <h3>Women in AI</h3>
-                        <p>1st place, WAI Canada Hackathon (2022) for a mobile health tool predicting pre-eclampsia risk; presented at TCAIREM, IHPME, and FHLIP; finalist, Young AI Role Model of the Year; mentor for the 2026 Hackathon.</p>
+                        <p><a href="https://www.womeninai.co/post/recap-the-2022-wai-canada-hackathon-for-sustainable-development-goals-hackathon" target="_blank" rel="noopener">1st place, WAI Canada Hackathon</a> (2022) for a mobile health tool predicting pre-eclampsia risk, later presented at TCAIREM, IHPME, and FHLIP. Finalist, Young AI Role Model of the Year. Now mentoring teams at the 2026 Hackathon.</p>
                     </div>
-                    <div class="community-item">
+                    <div class="community-item" id="community-aihsn">
                         <h3>AI in Health Systems Network</h3>
-                        <p>Co-created and led a University of Toronto network of 70+ graduate students and professionals, with workshops, journal clubs, and an expert webinar series.</p>
+                        <p>Co-created and led a University of Toronto network of 70+ graduate students and professionals, with AI workshops, journal clubs, and an expert webinar series.</p>
                     </div>
-                    <div class="community-item">
+                    <div class="community-item" id="community-iso">
                         <h3>ISO/TC 215 Health Informatics</h3>
-                        <p>Contributing to international health informatics standards for trustworthy AI, governance, and interoperability.</p>
+                        <p>Contributing to international health informatics standards, with a focus on trustworthy AI, governance, and interoperability.</p>
                     </div>
                     <div class="community-item">
                         <h3>Recognition</h3>
@@ -254,10 +431,10 @@
                 </div>
             </div>
 
-            <div class="wrap section two-col">
-                <div>
-                    <div class="section-head"><p class="kicker">Speaking</p><h2>Talks &amp; workshops</h2></div>
-                    <ul class="plain-list">
+            <div class="two-col">
+                <div class="window" id="talks">
+                    <div class="title-bar title-bar-lg"><h2>Talks</h2><span class="controls" aria-hidden="true">_ [] x</span></div>
+                    <ul class="window-body plain-list">
                         <li><strong>AI Ethics in Healthcare</strong><span>Halton Healthcare, inaugural AI Series</span></li>
                         <li><strong>Data Sharing &amp; Interoperability</strong><span>The Cancer Collaborative, Precision Medicine Awareness Month</span></li>
                         <li><strong>Navigating AI: Privacy, Ethics &amp; Social Impact</strong><span>Guest lecture, McMaster University</span></li>
@@ -267,9 +444,9 @@
                         <li><strong>Bio-Careers Beyond Med</strong><span>Health informatics careers, University of Toronto</span></li>
                     </ul>
                 </div>
-                <div>
-                    <div class="section-head"><p class="kicker">Writing</p><h2>Publications</h2></div>
-                    <ul class="plain-list">
+                <div class="window" id="publications">
+                    <div class="title-bar title-bar-lg"><h2>Publications</h2><span class="controls" aria-hidden="true">_ [] x</span></div>
+                    <ul class="window-body plain-list">
                         <li><strong><a href="https://www.jmir.org/2025/1/e69700" target="_blank" rel="noopener">Leveraging AI to optimize maintenance of health evidence</a></strong><span>Rogers K, Miller A, <b>Girgis A</b>, et al. J Med Internet Res, 2025</span></li>
                         <li><strong><a href="https://doi.org/10.3233/SHTI231322" target="_blank" rel="noopener">Informing mobile health policy for pregnant women in rural Canada</a></strong><span>Bhasker S, Candas K, <b>Girgis A</b>, et al. Stud Health Technol Inform, 2024</span></li>
                     </ul>
@@ -277,104 +454,123 @@
             </div>
         </section>
 
-        <!-- ═══════════ SAMPLES ═══════════ -->
+        <!-- ═══════════════════ SAMPLES ═══════════════════ -->
         <section id="samples" class="tab-content">
-            <div class="wrap page-intro">
-                <p class="eyebrow">Hands-on</p>
-                <h1>Samples</h1>
-                <p class="lede">Technical work behind the strategy. I can build these things myself, so I know what to ask of the teams who build them.</p>
+            <div class="page-head">
+                <h2>Samples</h2>
+                <p>Hands-on technical work. I can build these myself, so I know what to ask of the teams who build them.</p>
             </div>
 
-            <div class="wrap projects-grid">
-                <button class="project-card clickable-image" data-index="0">
-                    <span class="project-thumb"><img src="01x.jpg" alt="" loading="lazy"></span>
-                    <span class="project-tag">Machine learning · Python</span>
-                    <span class="project-title">Twitter surveillance system</span>
-                    <span class="project-desc">Model predicting the daily share of COVID-19 vaccine-hesitant tweets.</span>
+            <div class="projects-grid">
+                <button class="window project-card" id="sample-twitter" data-index="0">
+                    <span class="title-bar"><span>twitter_surveillance.py</span><span class="controls" aria-hidden="true">_ [] x</span></span>
+                    <span class="project-thumb"><img src="01x.jpg" alt="" loading="lazy"><span class="view">Click to view</span></span>
+                    <span class="project-text"><strong>Twitter surveillance system</strong> ML model predicting the daily share of COVID-19 vaccine-hesitant tweets.</span>
                 </button>
-                <button class="project-card clickable-image" data-index="1">
-                    <span class="project-thumb"><img src="03x.jpg" alt="" loading="lazy"></span>
-                    <span class="project-tag">Data visualization · matplotlib</span>
-                    <span class="project-title">Climate change dashboard</span>
-                    <span class="project-desc">Multi-panel view of greenhouse gas emissions and top emitters.</span>
+                <button class="window project-card" id="sample-climate" data-index="1">
+                    <span class="title-bar"><span>climate_dashboard.py</span><span class="controls" aria-hidden="true">_ [] x</span></span>
+                    <span class="project-thumb"><img src="03x.jpg" alt="" loading="lazy"><span class="view">Click to view</span></span>
+                    <span class="project-text"><strong>Climate change dashboard</strong> Greenhouse gas emissions shown through several chart types.</span>
                 </button>
-                <button class="project-card clickable-image" data-index="2">
-                    <span class="project-thumb"><img src="02x.jpg" alt="" loading="lazy"></span>
-                    <span class="project-tag">SQL · SAS</span>
-                    <span class="project-title">COVID-19 statistical analysis</span>
-                    <span class="project-desc">Correlating deaths and vaccination rates from Ontario open data.</span>
+                <button class="window project-card" id="sample-covid" data-index="2">
+                    <span class="title-bar"><span>covid_analysis.sas</span><span class="controls" aria-hidden="true">_ [] x</span></span>
+                    <span class="project-thumb"><img src="02x.jpg" alt="" loading="lazy"><span class="view">Click to view</span></span>
+                    <span class="project-text"><strong>COVID-19 statistical analysis</strong> SQL processing for a correlation analysis in SAS.</span>
                 </button>
-                <button class="project-card clickable-image" data-index="3">
-                    <span class="project-thumb"><img src="04.jpg" alt="" loading="lazy"></span>
-                    <span class="project-tag">Data wrangling · RapidMiner</span>
-                    <span class="project-title">Synthetic EMR processing</span>
-                    <span class="project-desc">Cleaning and grouping synthetic patient records for analysis.</span>
+                <button class="window project-card" id="sample-emr" data-index="3">
+                    <span class="title-bar"><span>synthetic_emr.rmp</span><span class="controls" aria-hidden="true">_ [] x</span></span>
+                    <span class="project-thumb"><img src="04.jpg" alt="" loading="lazy"><span class="view">Click to view</span></span>
+                    <span class="project-text"><strong>Synthetic patient (EMR) data wrangling</strong> Healthcare data processing and grouping.</span>
                 </button>
             </div>
 
-            <div class="wrap section">
-                <div class="section-head"><p class="kicker">Foundations</p><h2>Education</h2></div>
-                <div class="edu">
-                    <div class="edu-item">
-                        <h3>Master of Health Informatics</h3>
-                        <p class="edu-org">University of Toronto · Dalla Lana School of Public Health</p>
-                        <p>AI-recognized degree (Vector Institute). 10+ projects with nurses, physicians, and computer scientists on wait-time estimation, disease risk prediction, and de-identification pipelines.</p>
+            <div class="window" id="edu">
+                <div class="title-bar title-bar-lg"><h2>Education</h2><span class="controls" aria-hidden="true">_ [] x</span></div>
+                <div class="window-body cert-table">
+                    <div class="cert-row">
+                        <div class="cert-name">Master of Health Informatics <a href="https://ihpme.utoronto.ca/programs/health-informatics/" target="_blank" rel="noopener">(MHI)</a><span>University of Toronto · DLSPH · IHPME</span></div>
+                        <div class="cert-details">AI-recognized degree (Vector Institute). Collaborated on <strong>10+ projects</strong> with nurses, physicians, and computer scientists on wait-time estimation, disease risk prediction, and de-identification pipelines.</div>
                     </div>
-                    <div class="edu-item">
-                        <h3>Bachelor of Health Studies, Health Informatics Option</h3>
-                        <p class="edu-org">University of Waterloo</p>
-                        <p>Social determinants and patient-centred care, plus eight informatics courses covering Python, SQL, SAS, epidemiology, and knowledge translation.</p>
+                    <div class="cert-row">
+                        <div class="cert-name">Bachelor of Health Studies, Health Informatics Option<span>University of Waterloo</span></div>
+                        <div class="cert-details">Social determinants and patient-centred care, plus eight informatics courses covering Python, SQL, SAS, epidemiology, and knowledge translation.</div>
                     </div>
                 </div>
             </div>
 
-            <div class="wrap section">
-                <div class="section-head"><p class="kicker">Continuous learning</p><h2>Certifications</h2></div>
-                <ul class="certs">
-                    <li><span class="cert-year">2026</span><strong>Lean Six Sigma White Belt</strong><span>Ops Focus Inc.</span></li>
-                    <li><span class="cert-year">2026</span><strong>Machine Learning Specialization</strong><span>Stanford · DeepLearning.AI</span></li>
-                    <li><span class="cert-year">2025</span><strong>Certificate in AI for Public Health</strong><span>AI4PH Health Research Training Platform</span></li>
-                    <li><span class="cert-year">2024</span><strong>Generative AI Essentials</strong><span>McMaster University</span></li>
-                    <li><span class="cert-year"></span><strong>ML Observability Fundamentals</strong><span>Arize AI</span></li>
-                    <li><span class="cert-year">2022</span><strong>SAS Programming Essentials</strong><span>SAS</span></li>
-                    <li><span class="cert-year">2021</span><strong>Microsoft Office Specialist: Associate</strong><span>Microsoft</span></li>
-                    <li><span class="cert-year">2020</span><strong>Evidence-Informed Decision Making</strong><span>NCCMT</span></li>
-                </ul>
+            <div class="window" id="certs">
+                <div class="title-bar title-bar-lg"><h2>Certifications</h2><span class="controls" aria-hidden="true">_ [] x</span></div>
+                <div class="window-body cert-table">
+                    <div class="cert-row" id="cert-lss">
+                        <div class="cert-name">Lean Six Sigma White Belt <em class="new-badge">new</em><span>Ops Focus Inc. · 2026</span></div>
+                        <div class="cert-details">Continuous improvement fundamentals for finding waste and variation in how work flows.</div>
+                    </div>
+                    <div class="cert-row" id="cert-ml">
+                        <div class="cert-name">Machine Learning Specialization<span>Stanford · DeepLearning.AI · 2026</span></div>
+                        <div class="cert-details">Andrew Ng: 1) Supervised ML, 2) Advanced Learning Algorithms, 3) Unsupervised Learning, Recommenders, and Reinforcement Learning.</div>
+                    </div>
+                    <div class="cert-row" id="cert-ai4ph">
+                        <div class="cert-name">Certificate in AI for Public Health<span>AI4PH · 2025</span></div>
+                        <div class="cert-details">Data Visualization &amp; Storytelling, Critical AI and Public Health, Tools for Data Science, Measuring Equity, Knowledge Mobilization.</div>
+                    </div>
+                    <div class="cert-row" id="cert-genai">
+                        <div class="cert-name">Generative AI Essentials<span>McMaster University · 2024</span></div>
+                        <div class="cert-details">Bootcamp certificate, MacHealthICE innovation hub.</div>
+                    </div>
+                    <div class="cert-row" id="cert-arize">
+                        <div class="cert-name">ML Observability Fundamentals<span>Arize AI</span></div>
+                        <div class="cert-details">Explainability, model drift, data quality, and performance analysis.</div>
+                    </div>
+                    <div class="cert-row" id="cert-sas">
+                        <div class="cert-name">SAS Programming Essentials<span>SAS · 2022</span></div>
+                        <div class="cert-details">Data access, manipulation, and reporting in SAS.</div>
+                    </div>
+                    <div class="cert-row" id="cert-tcps">
+                        <div class="cert-name">TCPS 2: CORE<span>Panel on Research Ethics · 2022</span></div>
+                        <div class="cert-details">Canada's standard for ethical conduct of research involving humans.</div>
+                    </div>
+                    <div class="cert-row" id="cert-mos">
+                        <div class="cert-name">Microsoft Office Specialist: Associate<span>Microsoft · 2021</span></div>
+                        <div class="cert-details">Excel, PowerPoint, and Word.</div>
+                    </div>
+                    <div class="cert-row" id="cert-eidm">
+                        <div class="cert-name">Evidence-Informed Decision Making<span>NCCMT · 2020</span></div>
+                        <div class="cert-details">Ten modules from searching and appraising evidence through implementing and evaluating knowledge translation.</div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- ═══════════ CONTACT ═══════════ -->
+        <!-- ═══════════════════ CONTACT ═══════════════════ -->
         <section id="contact" class="tab-content">
-            <div class="wrap contact">
-                <p class="eyebrow">Contact</p>
-                <h1>Have a data or AI initiative that needs an owner?</h1>
-                <p class="lede">I'm open to product, program, and data &amp; AI leadership roles in health, and always happy to talk with people working on the same problems.</p>
-                <div class="contact-links">
-                    <a href="mailto:ashleygirgis@hotmail.com" class="contact-link">
-                        <span class="contact-label">Email</span>
-                        <span class="contact-value">ashleygirgis@hotmail.com</span>
-                    </a>
-                    <a href="https://www.linkedin.com/in/agirgis/" target="_blank" rel="noopener" class="contact-link">
-                        <span class="contact-label">LinkedIn</span>
-                        <span class="contact-value">linkedin.com/in/agirgis</span>
-                    </a>
+            <div class="window contact-window">
+                <div class="title-bar"><span>new_message.txt</span><span class="controls" aria-hidden="true">_ [] x</span></div>
+                <div class="window-body contact-section">
+                    <span class="sparkle s1" aria-hidden="true">✦</span>
+                    <h2>Have a data or AI initiative that needs an owner?</h2>
+                    <p>I'm open to product, program, and data &amp; AI leadership roles in health, and always happy to talk with people working on the same problems.</p>
+                    <div class="contact-links">
+                        <a href="mailto:ashleygirgis@hotmail.com" class="contact-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.89 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                            <span>ashleygirgis@hotmail.com</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/agirgis/" target="_blank" rel="noopener" class="contact-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                            <span>linkedin.com/in/agirgis</span>
+                        </a>
+                    </div>
+                    <p class="contact-note">Greater Toronto Area · hybrid or remote</p>
                 </div>
-                <p class="contact-note">Based in the Greater Toronto Area · hybrid or remote</p>
             </div>
         </section>
     </main>
 
-    <footer class="site-footer">
-        <div class="wrap">© <span id="year"></span> Ashley Girgis · Strategic Leader | Health Informatics | Women in Data | Responsible AI</div>
-    </footer>
+    <footer class="site-footer">© <span id="year"></span> Ashley Girgis · made with ✦ and a little help from Claude Code</footer>
 
     <!-- Image modal -->
     <div id="imageModal" class="image-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 id="modalTitle"></h3>
-                <button class="modal-close" aria-label="Close">&times;</button>
-            </div>
+        <div class="window modal-content">
+            <div class="title-bar"><span id="modalTitle"></span><button class="modal-close" aria-label="Close">x</button></div>
             <div class="modal-body">
                 <button class="nav-button prev-button" aria-label="Previous image">‹</button>
                 <img id="modalImage" src="" alt="">
