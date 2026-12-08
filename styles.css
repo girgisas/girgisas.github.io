@@ -443,7 +443,7 @@ a:hover { color: var(--ink); }
 .modal-description { padding: 12px 16px; font-size: 0.92rem; color: var(--ink-2); border-top: 2px solid var(--ink); }
 
 /* ═══════════════════════════════════════════════════════════════
-   INTRO — cube → sunflowers → fireflies → dashboard
+   INTRO — cube → 0s and 1s → "Knowledge is power."
    ═══════════════════════════════════════════════════════════════ */
 
 .intro { display: none; }
@@ -526,27 +526,6 @@ a:hover { color: var(--ink); }
 .s2 .loader { animation: fadeOut 0.4s 0.4s forwards; }
 @keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
 
-/* Scene 2: a brick sunflower blossoms out of the solved cube */
-.sprout {
-    position: absolute; z-index: 1; left: 50%; bottom: 62%;
-    width: calc(var(--cs) * 2.1); transform: translateX(-50%); overflow: visible;
-}
-.stem, .leaf, .head, .petal { opacity: 0; }
-.stem { transform: scaleY(0); }
-.s2 .stem { animation: growUp 0.8s ease-out forwards; }
-@keyframes growUp { from { opacity: 1; transform: scaleY(0); } to { opacity: 1; transform: scaleY(1); } }
-.leaf { transform: scaleX(0); }
-.s2 .leaf { animation: growSide 0.35s 0.5s ease-out forwards; }
-@keyframes growSide { to { opacity: 1; transform: scaleX(1); } }
-.head { transform: scale(0) rotate(-120deg); }
-.s2 .head { animation: bloom 0.75s 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) forwards; }
-@keyframes bloom { to { opacity: 1; transform: scale(1) rotate(0); } }
-.petal { transform: scale(0.3); }
-.s2 .petal { animation: petalPop 0.4s calc(0.8s + var(--i) * 0.05s) cubic-bezier(0.3, 1.8, 0.5, 1) forwards; }
-@keyframes petalPop { to { opacity: 1; transform: scale(1); } }
-.s3 .sprout { animation: sproutOut 0.7s 0.15s ease-in forwards; }
-@keyframes sproutOut { to { opacity: 0; transform: translate(-50%, -30px) scale(1.15); } }
-
 /* Scene 3: the cube bursts into 0s and 1s */
 .bit-burst { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .bit-burst span {
@@ -578,6 +557,44 @@ a:hover { color: var(--ink); }
     .play-intro .intro { padding: 8px; }
     .intro-stage { aspect-ratio: 4 / 5; }
     .cube-scene { padding-bottom: 14%; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MINI ME — a pixel Ashley who points the way with a sunflower
+   ═══════════════════════════════════════════════════════════════ */
+
+.mini-me {
+    position: fixed; left: 0; top: 0; z-index: 60;
+    width: 130px; pointer-events: none;
+    visibility: hidden;
+}
+.mini-me.shown { visibility: visible; }
+.play-intro .mini-me { display: none; }
+.mm-svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(2px 2px 0 rgba(26, 26, 46, 0.25)); }
+.mini-me.shown { animation: mmPop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both; transform-origin: 50% 94%; }
+@keyframes mmPop { from { opacity: 0; scale: 0.2; } }
+
+/* The sunflower grows out of her hand */
+.mm-stem { transform-origin: 9.5px -21px; }
+.mm-leaf { transform-origin: 10.5px -11px; }
+.mini-me.shown .mm-stem { animation: mmGrow 0.6s 0.4s ease-out both; }
+.mini-me.shown .mm-leaf { animation: mmLeaf 0.3s 0.8s ease-out both; }
+.mini-me.shown .mm-bloom { animation: mmBloom 0.6s 0.9s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+@keyframes mmGrow { from { transform: scaleY(0); } }
+@keyframes mmLeaf { from { transform: scaleX(0); } }
+@keyframes mmBloom { from { transform: scale(0) rotate(-120deg); } }
+
+/* Running: legs swing and she bobs */
+.mm-leg-l { transform-origin: -3.5px -21px; }
+.mm-leg-r { transform-origin: 3.5px -21px; }
+.mini-me.running .mm-leg-l { animation: mmStride 0.32s linear infinite; }
+.mini-me.running .mm-leg-r { animation: mmStride 0.32s linear infinite reverse; }
+.mini-me.running .mm-svg { animation: mmBob 0.16s ease-in-out infinite alternate; }
+@keyframes mmStride { 0%, 100% { transform: rotate(28deg); } 50% { transform: rotate(-28deg); } }
+@keyframes mmBob { to { transform: translateY(-3px); } }
+
+@media (max-width: 640px) {
+    .mini-me { width: 104px; }
 }
 
 /* ═══════════════════════════════════════════════════════════════

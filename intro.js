@@ -1,6 +1,6 @@
-// Intro: a puzzle cube rolls in while the page "loads" and solves itself, a brick
-// sunflower blossoms out of it, the cube bursts into 0s and 1s, and "Knowledge is
-// power." shows before the portfolio. Plays once per visit; "replay intro" replays it.
+// Intro: a puzzle cube rolls in while the page "loads" and solves itself, bursts
+// into 0s and 1s, and "Knowledge is power." shows before the portfolio. Plays once
+// per visit; "replay intro" replays it.
 (function () {
     const intro = document.getElementById('intro');
     if (!intro) return;
@@ -22,45 +22,6 @@
             return `<div class="face face-${f}">${cells}</div>`;
         }).join('');
         return `<div class="cube-roll"><div class="cube">${faces}</div></div>`;
-    }
-
-    // ── Brick sunflower (ground at the origin) ───────────────────
-    function sunflowerSVG() {
-        const h = 128;
-        let stem = '';
-        for (let y = 0; y < h - 14; y += 14) {
-            stem += `<rect x="-6" y="${-y - 14}" width="12" height="14" fill="#4caf50" stroke="#2e7d32" stroke-width="1.5"/>`;
-        }
-        const leaf = (side, y) => `
-            <g transform="translate(${side * 6},${-y}) scale(${side},1)"><g class="leaf">
-                <rect x="0" y="-6" width="28" height="11" fill="#5cbf60" stroke="#2e7d32" stroke-width="1.5"/>
-                <rect x="5" y="-9" width="7" height="3" fill="#5cbf60" stroke="#2e7d32"/>
-                <rect x="17" y="-9" width="7" height="3" fill="#5cbf60" stroke="#2e7d32"/>
-            </g></g>`;
-        let petals = '';
-        for (let i = 0; i < 12; i++) {
-            const fill = i % 2 ? '#ffb000' : '#ffc93c';
-            petals += `
-                <g transform="rotate(${i * 30})"><g class="petal" style="--i:${i}">
-                    <rect x="-7" y="-47" width="14" height="30" rx="2" fill="${fill}" stroke="#c98400" stroke-width="1.5"/>
-                    <circle cy="-39" r="3.3" fill="#ffd966" stroke="#c98400"/>
-                    <circle cy="-26" r="3.3" fill="#ffd966" stroke="#c98400"/>
-                </g></g>`;
-        }
-        let studs = '';
-        for (const sx of [-10, 0, 10]) for (const sy of [-10, 0, 10]) {
-            studs += `<circle cx="${sx}" cy="${sy}" r="3.6" fill="#8f5a2e" stroke="#4e2c12"/>`;
-        }
-        return `
-            <svg class="sprout" viewBox="-60 -${h + 52} 120 ${h + 52}" aria-hidden="true" focusable="false">
-                <g class="stem">${stem}</g>
-                ${leaf(1, h * 0.32)}${leaf(-1, h * 0.55)}
-                <g transform="translate(0,${-h})"><g class="head">
-                    ${petals}
-                    <rect x="-17" y="-17" width="34" height="34" fill="#7a4a24" stroke="#4e2c12" stroke-width="1.5"/>
-                    ${studs}
-                </g></g>
-            </svg>`;
     }
 
     // ── 0s and 1s that burst out of the cube ─────────────────────
@@ -89,7 +50,6 @@
                 <div class="intro-stage">
                     <div class="cube-scene">
                         <div class="cube-wrap">
-                            ${sunflowerSVG()}
                             ${cubeHTML()}
                             ${burstHTML()}
                         </div>
@@ -132,10 +92,10 @@
             intro.classList.add('solved');
             intro.querySelector('.loader-text').innerHTML = 'solved <b>✓</b> complete!';
         });
-        at(2900, () => intro.classList.add('s2'));   // sunflower blossoms out of the cube
-        at(5000, () => intro.classList.add('s3'));   // cube bursts into 0s and 1s
-        at(5700, () => intro.classList.add('s4'));   // "Knowledge is power."
-        at(7900, finish);
+        at(2900, () => intro.classList.add('s2'));   // loading bar fades
+        at(3300, () => intro.classList.add('s3'));   // cube bursts into 0s and 1s
+        at(4000, () => intro.classList.add('s4'));   // "Knowledge is power."
+        at(6200, finish);
     }
 
     function finish() {
@@ -148,6 +108,7 @@
             intro.className = 'intro';
             intro.innerHTML = '';
             window.scrollTo(0, 0);
+            document.dispatchEvent(new Event('introdone'));
         }, 550);
     }
 
