@@ -90,12 +90,113 @@
                 <div class="title-bar title-bar-lg"><h2>My Tech Skills Inventory</h2><span class="controls" aria-hidden="true">_ [] x</span></div>
                 <div class="window-body skills-section">
                     <p class="inv-hint">Open a category, then click any skill to read the story behind it.</p>
+                    <div class="cat" id="skill-ai">
+                        <h3 class="cat-h">
+                            <button class="cat-header" aria-expanded="false" aria-controls="body-ai">
+                                <span class="cat-badge" aria-hidden="true">AI</span>
+                                <span class="cat-title">AI</span>
+                                <span class="read-more">Open <b>+</b></span>
+                            </button>
+                        </h3>
+                        <div class="cat-body" id="body-ai" hidden>
+                            <div class="skill-chips" role="group" aria-label="Skills">
+                                <button class="skill-chip" data-story="supervised" aria-pressed="false">scikit-learn</button>
+                                <button class="skill-chip" data-story="deep" aria-pressed="false">PyTorch</button>
+                                <button class="skill-chip" data-story="deep" aria-pressed="false">TensorFlow</button>
+                                <button class="skill-chip" data-story="deep" aria-pressed="false">Keras</button>
+                                <button class="skill-chip" data-story="deep" aria-pressed="false">Neural Networks</button>
+                                <button class="skill-chip" data-story="supervised" aria-pressed="false">Supervised Learning</button>
+                                <button class="skill-chip" data-story="deep" aria-pressed="false">Unsupervised Learning</button>
+                                <button class="skill-chip" data-story="supervised" aria-pressed="false">NLP</button>
+                                <button class="skill-chip" data-story="supervised" aria-pressed="false">NLTK</button>
+                                <button class="skill-chip" data-story="federated" aria-pressed="false">Flower AI</button>
+                                <button class="skill-chip" data-story="federated" aria-pressed="false">Federated Learning</button>
+                                <button class="skill-chip" data-story="llms" aria-pressed="false">LLMs</button>
+                                <button class="skill-chip" data-story="llms" aria-pressed="false">GPT</button>
+                                <button class="skill-chip" data-story="llms" aria-pressed="false">Gemini</button>
+                                <button class="skill-chip" data-story="agents" aria-pressed="false">Claude</button>
+                                <button class="skill-chip" data-story="llms" aria-pressed="false">Llama</button>
+                                <button class="skill-chip" data-story="llms" aria-pressed="false">Groq</button>
+                                <button class="skill-chip" data-story="llms" aria-pressed="false">Hugging Face Open Source Models</button>
+                                <button class="skill-chip" data-story="llms" aria-pressed="false">Model Experimentation &amp; Testing</button>
+                                <button class="skill-chip" data-story="agents" aria-pressed="false">Agentic AI</button>
+                                <button class="skill-chip" data-story="equity" aria-pressed="false">Model Bias</button>
+                                <button class="skill-chip" data-story="ethics" aria-pressed="false">AI Ethics</button>
+                                <button class="skill-chip" data-story="observability" aria-pressed="false">AI Observability</button>
+                            </div>
+                            <p class="proof-empty">↑ Pick a skill to read the story behind it. <code class="snip">predict(your pick) → story</code></p>
+                            <div class="proof" data-story="supervised" hidden>
+                                <h4>The story: Supervised learning &amp; NLP</h4>
+                                <ol class="story">
+                                    <li><span class="step">Need</span><span>Public health teams wanted early signals of COVID-19 vaccine hesitancy online.</span></li>
+                                    <li><span class="step">What I did</span><span>Built a Python model that classifies vaccine-hesitant tweets and predicts their daily share (<a href="#" data-goto="samples" data-target="sample-twitter">see the sample</a>).</span></li>
+                                    <li><span class="step">Result</span><span>Then won <a href="#" data-goto="impact" data-target="community-wai">1st place at the Women in AI Hackathon</a> by predicting pre-eclampsia risk.</span></li>
+                                </ol>
+                            </div>
+                            <div class="proof" data-story="deep" hidden>
+                                <h4>The story: Neural networks &amp; deep learning</h4>
+                                <ol class="story">
+                                    <li><span class="step">Need</span><span>Models keep getting more complex, and I want to stay hands-on.</span></li>
+                                    <li><span class="step">What I did</span><span>Completed the <a href="#" data-goto="samples" data-target="cert-ml">Machine Learning Specialization</a> (Stanford · DeepLearning.AI): neural networks, unsupervised learning, and recommenders.</span></li>
+                                    <li><span class="step">Result</span><span>I teach it to others too, including an <a href="#" data-goto="impact" data-target="talk-python">Intro to Python for Machine Learning</a> workshop.</span></li>
+                                </ol>
+                            </div>
+                            <div class="proof" data-story="federated" hidden>
+                                <h4>The story: Federated learning</h4>
+                                <ol class="story">
+                                    <li><span class="step">Need</span><span>Train AI across hospitals without moving patient data.</span></li>
+                                    <li><span class="step">What I did</span><span>Helped select Flower for federated AI through the platform's AI working group (<a href="#" data-goto="impact" data-target="case-dhdp">see the platform</a>).</span></li>
+                                    <li><span class="step">Result</span><span>A privacy-preserving approach for a network covering 10M+ patient records.</span></li>
+                                </ol>
+                            </div>
+                            <div class="proof" data-story="llms" hidden>
+                                <h4>The story: LLM experimentation</h4>
+                                <ol class="story">
+                                    <li><span class="step">Need</span><span>More new research arrived each month than human reviewers could screen.</span></li>
+                                    <li><span class="step">What I did</span><span>Tested GPT, Gemini, and open-source Llama models, then improved them with RAG and prompt design (<a href="#" data-goto="impact" data-target="case-nccmt">see the case</a>).</span></li>
+                                    <li><span class="step">Result</span><span><a href="#" data-goto="impact" data-target="pub-jmir">Published in JMIR</a> (2025), and I taught a <a href="#" data-goto="impact" data-target="talk-nccmt">ChatGPT &amp; AI tools workshop</a>.</span></li>
+                                </ol>
+                            </div>
+                            <div class="proof" data-story="agents" hidden>
+                                <h4>The story: Claude &amp; agentic AI</h4>
+                                <ol class="story">
+                                    <li><span class="step">Need</span><span>Hours were lost each week to repetitive reporting, research, and admin.</span></li>
+                                    <li><span class="step">What I did</span><span>Built Claude Code pipelines and daily agents that collect data, draft communications, and scan new literature (<a href="#" data-goto="impact" data-target="case-agents">see how</a>).</span></li>
+                                    <li><span class="step">Result</span><span>Recurring work runs automatically and comes to me for review, the human-in-the-loop model I recommend to teams.</span></li>
+                                </ol>
+                            </div>
+                            <div class="proof" data-story="equity" hidden>
+                                <h4>The story: Health equity &amp; bias</h4>
+                                <ol class="story">
+                                    <li><span class="step">Need</span><span>AI trained on unrepresentative data can widen gaps in care.</span></li>
+                                    <li><span class="step">What I did</span><span>Studied measuring equity and critical AI in the <a href="#" data-goto="samples" data-target="cert-ai4ph">AI for Public Health</a> certificate, and co-authored <a href="#" data-goto="impact" data-target="pub-shti">mobile health policy research</a> for rural pregnant women.</span></li>
+                                    <li><span class="step">Result</span><span>I ask who is missing from the data before I ask what the model can do.</span></li>
+                                </ol>
+                            </div>
+                            <div class="proof" data-story="ethics" hidden>
+                                <h4>The story: AI ethics &amp; trade-offs</h4>
+                                <ol class="story">
+                                    <li><span class="step">Need</span><span>Healthcare teams want AI's benefits without its risks.</span></li>
+                                    <li><span class="step">What I did</span><span>Spoke on <a href="#" data-goto="impact" data-target="talk-halton">AI ethics at Halton Healthcare</a> and lectured on <a href="#" data-goto="impact" data-target="talk-mcmaster">privacy, ethics, and social impact</a> at McMaster.</span></li>
+                                    <li><span class="step">Result</span><span>Grounded in <a href="#" data-goto="samples" data-target="cert-tcps">TCPS 2</a> research ethics.</span></li>
+                                </ol>
+                            </div>
+                            <div class="proof" data-story="observability" hidden>
+                                <h4>The story: AI observability</h4>
+                                <ol class="story">
+                                    <li><span class="step">Need</span><span>Models can drift and degrade after they're deployed.</span></li>
+                                    <li><span class="step">What I did</span><span>Certified in <a href="#" data-goto="samples" data-target="cert-arize">ML Observability Fundamentals</a>: explainability, drift, data quality, and performance.</span></li>
+                                    <li><span class="step">Result</span><span>It shapes how I evaluate AI tools before teams rely on them (<a href="#" data-goto="impact" data-target="case-nccmt">see the case</a>).</span></li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="cat" id="skill-data">
                         <h3 class="cat-h">
                             <button class="cat-header" aria-expanded="false" aria-controls="body-data">
-                                <span class="cat-badge" aria-hidden="true">DB</span>
-                                <span class="cat-title">Data Architecture</span>
-                                <span class="cat-count">9 skills</span>
+                                <span class="cat-badge" aria-hidden="true">DA</span>
+                                <span class="cat-title">Data</span>
                                 <span class="read-more">Open <b>+</b></span>
                             </button>
                         </h3>
@@ -104,12 +205,26 @@
                                 <button class="skill-chip" data-story="sqletl" aria-pressed="false">SQL</button>
                                 <button class="skill-chip" data-story="sqletl" aria-pressed="false">Data Types &amp; Structures</button>
                                 <button class="skill-chip" data-story="sqletl" aria-pressed="false">Relational Databases</button>
-                                <button class="skill-chip" data-story="standards" aria-pressed="false">HL7 FHIR</button>
+                                <button class="skill-chip" data-story="sqletl" aria-pressed="false">ETL Frameworks</button>
                                 <button class="skill-chip" data-story="omop" aria-pressed="false">OMOP CDM</button>
                                 <button class="skill-chip" data-story="omop" aria-pressed="false">Entity Relationship Diagrams</button>
-                                <button class="skill-chip" data-story="sqletl" aria-pressed="false">ETL Frameworks</button>
                                 <button class="skill-chip" data-story="omop" aria-pressed="false">Data Dictionaries</button>
+                                <button class="skill-chip" data-story="standards" aria-pressed="false">HL7 FHIR</button>
                                 <button class="skill-chip" data-story="standards" aria-pressed="false">Healthcare Standardized Vocabularies (e.g., ICD-10-CA, SNOMED CT)</button>
+                                <button class="skill-chip" data-story="python" aria-pressed="false">High Proficiency in Python</button>
+                                <button class="skill-chip" data-story="python" aria-pressed="false">Data Cleaning &amp; Normalization</button>
+                                <button class="skill-chip" data-story="python" aria-pressed="false">Pandas</button>
+                                <button class="skill-chip" data-story="python" aria-pressed="false">NumPy</button>
+                                <button class="skill-chip" data-story="python" aria-pressed="false">Matplotlib</button>
+                                <button class="skill-chip" data-story="python" aria-pressed="false">EDA</button>
+                                <button class="skill-chip" data-story="dash" aria-pressed="false">Dashboards</button>
+                                <button class="skill-chip" data-story="dash" aria-pressed="false">Data Visualization</button>
+                                <button class="skill-chip" data-story="dash" aria-pressed="false">Tableau</button>
+                                <button class="skill-chip" data-story="stats" aria-pressed="false">SAS</button>
+                                <button class="skill-chip" data-story="stats" aria-pressed="false">R</button>
+                                <button class="skill-chip" data-story="stats" aria-pressed="false">Statistics</button>
+                                <button class="skill-chip" data-story="governance" aria-pressed="false">Data Governance</button>
+                                <button class="skill-chip" data-story="governance" aria-pressed="false">Data Sovereignty</button>
                             </div>
                             <p class="proof-empty">↑ Pick a skill to read the story behind it. <code class="snip"><span class="k">SELECT</span> story <span class="k">WHERE</span> skill = your pick</code></p>
                             <div class="proof" data-story="sqletl" hidden>
@@ -145,34 +260,6 @@
                                     <li><b>F</b>indable</li><li><b>A</b>ccessible</li><li><b>I</b>nteroperable</li><li><b>R</b>eusable</li>
                                 </ul>
                             </div>
-                        </div>
-                    </div>
-
-                    <div class="cat" id="skill-analytics">
-                        <h3 class="cat-h">
-                            <button class="cat-header" aria-expanded="false" aria-controls="body-analytics">
-                                <span class="cat-badge" aria-hidden="true">DS</span>
-                                <span class="cat-title">Data Science</span>
-                                <span class="cat-count">12 skills</span>
-                                <span class="read-more">Open <b>+</b></span>
-                            </button>
-                        </h3>
-                        <div class="cat-body" id="body-analytics" hidden>
-                            <div class="skill-chips" role="group" aria-label="Skills">
-                                <button class="skill-chip" data-story="python" aria-pressed="false">High Proficiency in Python</button>
-                                <button class="skill-chip" data-story="python" aria-pressed="false">Data Cleaning &amp; Normalization</button>
-                                <button class="skill-chip" data-story="python" aria-pressed="false">Pandas</button>
-                                <button class="skill-chip" data-story="python" aria-pressed="false">NumPy</button>
-                                <button class="skill-chip" data-story="python" aria-pressed="false">Matplotlib</button>
-                                <button class="skill-chip" data-story="dash" aria-pressed="false">Dashboards</button>
-                                <button class="skill-chip" data-story="dash" aria-pressed="false">Data Visualization</button>
-                                <button class="skill-chip" data-story="dash" aria-pressed="false">Tableau</button>
-                                <button class="skill-chip" data-story="stats" aria-pressed="false">SAS</button>
-                                <button class="skill-chip" data-story="stats" aria-pressed="false">R</button>
-                                <button class="skill-chip" data-story="stats" aria-pressed="false">Statistics</button>
-                                <button class="skill-chip" data-story="python" aria-pressed="false">EDA</button>
-                            </div>
-                            <p class="proof-empty">↑ Pick a skill to read the story behind it. <code class="snip">stories.filter(skill = your pick)</code></p>
                             <div class="proof" data-story="python" hidden>
                                 <h4>The story: Python analytics</h4>
                                 <ol class="story">
@@ -197,43 +284,57 @@
                                     <li><span class="step">Result</span><span>Backed by <a href="#" data-goto="samples" data-target="cert-sas">SAS Programming Essentials</a> and statistics training across my <a href="#" data-goto="samples" data-target="edu">degrees</a>.</span></li>
                                 </ol>
                             </div>
+                            <div class="proof" data-story="governance" hidden>
+                                <h4>The story: Data governance &amp; sovereignty</h4>
+                                <ol class="story">
+                                    <li><span class="step">Need</span><span>100+ organizations sharing data on 10M+ patients need to trust how it's handled.</span></li>
+                                    <li><span class="step">What I did</span><span>Built the platform on privacy by design (<a href="#" data-goto="impact" data-target="case-dhdp">see the platform</a>) and talked governance on <a href="#" data-goto="impact" data-target="talk-podcast">The Health Data Frontier</a> podcast.</span></li>
+                                    <li><span class="step">Result</span><span>Now contributing to international standards through <a href="#" data-goto="impact" data-target="community-iso">ISO/TC 215</a>.</span></li>
+                                </ol>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="cat" id="skill-ml">
+                    <div class="cat" id="skill-evidence">
                         <h3 class="cat-h">
-                            <button class="cat-header" aria-expanded="false" aria-controls="body-ml">
-                                <span class="cat-badge" aria-hidden="true">ML</span>
-                                <span class="cat-title">Machine Learning</span>
-                                <span class="cat-count">15 skills</span>
+                            <button class="cat-header" aria-expanded="false" aria-controls="body-evidence">
+                                <span class="cat-badge" aria-hidden="true">EB</span>
+                                <span class="cat-title">Evidence-Based Strategy</span>
                                 <span class="read-more">Open <b>+</b></span>
                             </button>
                         </h3>
-                        <div class="cat-body" id="body-ml" hidden>
+                        <div class="cat-body" id="body-evidence" hidden>
                             <div class="skill-chips" role="group" aria-label="Skills">
-                                <button class="skill-chip" data-story="supervised" aria-pressed="false">scikit-learn</button>
-                                <button class="skill-chip" data-story="deep" aria-pressed="false">PyTorch</button>
-                                <button class="skill-chip" data-story="deep" aria-pressed="false">TensorFlow</button>
-                                <button class="skill-chip" data-story="deep" aria-pressed="false">Keras</button>
-                                <button class="skill-chip" data-story="federated" aria-pressed="false">Flower AI</button>
-                                <button class="skill-chip" data-story="federated" aria-pressed="false">Federated Learning</button>
-                                <button class="skill-chip" data-story="supervised" aria-pressed="false">Supervised Learning</button>
-                                <button class="skill-chip" data-story="deep" aria-pressed="false">Unsupervised Learning</button>
-                                <button class="skill-chip" data-story="deep" aria-pressed="false">Neural Networks</button>
-                                <button class="skill-chip" data-story="eval" aria-pressed="false">Confusion Matrices</button>
-                                <button class="skill-chip" data-story="eval" aria-pressed="false">Performance Metrics</button>
+                                <button class="skill-chip" data-story="synthesis" aria-pressed="false">Evidence Synthesis</button>
+                                <button class="skill-chip" data-story="eidm" aria-pressed="false">Evidence-Informed Decision Making</button>
                                 <button class="skill-chip" data-story="eval" aria-pressed="false">ML Methods &amp; Evaluation</button>
-                                <button class="skill-chip" data-story="samd" aria-pressed="false">SaMD</button>
-                                <button class="skill-chip" data-story="supervised" aria-pressed="false">NLP</button>
-                                <button class="skill-chip" data-story="supervised" aria-pressed="false">NLTK</button>
+                                <button class="skill-chip" data-story="eval" aria-pressed="false">Performance Metrics</button>
+                                <button class="skill-chip" data-story="eval" aria-pressed="false">Confusion Matrices</button>
+                                <button class="skill-chip" data-story="measure" aria-pressed="false">Measurement Frameworks &amp; KPIs</button>
+                                <button class="skill-chip" data-story="equity" aria-pressed="false">Health Equity</button>
+                                <button class="skill-chip" data-story="equity" aria-pressed="false">Data Representation</button>
+                                <button class="skill-chip" data-story="ethics" aria-pressed="false">Risk-Reward Trade-off</button>
+                                <button class="skill-chip" data-story="codesign" aria-pressed="false">Co-design Methods</button>
+                                <button class="skill-chip" data-story="codesign" aria-pressed="false">Use Case Mapping</button>
+                                <button class="skill-chip" data-story="process" aria-pressed="false">BPMN &amp; Process Improvement</button>
+                                <button class="skill-chip" data-story="change" aria-pressed="false">Learning Health Systems</button>
+                                <button class="skill-chip" data-story="change" aria-pressed="false">Feedback Mechanisms</button>
                             </div>
-                            <p class="proof-empty">↑ Pick a skill to read the story behind it. <code class="snip">predict(your pick) → story</code></p>
-                            <div class="proof" data-story="supervised" hidden>
-                                <h4>The story: Supervised learning &amp; NLP</h4>
+                            <p class="proof-empty">↑ Pick a skill to read the story behind it. <code class="snip"><span class="k">IF</span> the evidence is strong <span class="k">THEN</span> act <span class="k">ELSE</span> gather more</code></p>
+                            <div class="proof" data-story="synthesis" hidden>
+                                <h4>The story: Evidence synthesis</h4>
                                 <ol class="story">
-                                    <li><span class="step">Need</span><span>Public health teams wanted early signals of COVID-19 vaccine hesitancy online.</span></li>
-                                    <li><span class="step">What I did</span><span>Built a Python model that classifies vaccine-hesitant tweets and predicts their daily share (<a href="#" data-goto="samples" data-target="sample-twitter">see the sample</a>).</span></li>
-                                    <li><span class="step">Result</span><span>Then won <a href="#" data-goto="impact" data-target="community-wai">1st place at the Women in AI Hackathon</a> by predicting pre-eclampsia risk.</span></li>
+                                    <li><span class="step">Need</span><span>A national registry had to stay current with more new public health research than reviewers could read.</span></li>
+                                    <li><span class="step">What I did</span><span>Built the method for evaluating AI-assisted screening against human reviewers (<a href="#" data-goto="impact" data-target="case-nccmt">see the case</a>).</span></li>
+                                    <li><span class="step">Result</span><span>10,000+ publications screened a month, <a href="#" data-goto="impact" data-target="pub-jmir">published in JMIR</a>.</span></li>
+                                </ol>
+                            </div>
+                            <div class="proof" data-story="eidm" hidden>
+                                <h4>The story: Evidence-informed decisions</h4>
+                                <ol class="story">
+                                    <li><span class="step">Need</span><span>Public health decisions should rest on the best available evidence, not the loudest opinion.</span></li>
+                                    <li><span class="step">What I did</span><span>Trained in NCCMT's <a href="#" data-goto="samples" data-target="cert-eidm">Evidence-Informed Decision Making</a> and applied it to how teams adopt AI (<a href="#" data-goto="impact" data-target="case-nccmt">see the case</a>).</span></li>
+                                    <li><span class="step">Result</span><span>Plain-language guidance that non-technical teams used to act on the evidence.</span></li>
                                 </ol>
                             </div>
                             <div class="proof" data-story="eval" hidden>
@@ -244,84 +345,66 @@
                                     <li><span class="step">Result</span><span>AI-assisted screening of 10,000+ publications a month, <a href="#" data-goto="impact" data-target="pub-jmir">published in JMIR</a>.</span></li>
                                 </ol>
                             </div>
-                            <div class="proof" data-story="deep" hidden>
-                                <h4>The story: Neural networks &amp; deep learning</h4>
+                            <div class="proof" data-story="measure" hidden>
+                                <h4>The story: Measurement frameworks &amp; KPIs</h4>
                                 <ol class="story">
-                                    <li><span class="step">Need</span><span>Models keep getting more complex, and I want to stay hands-on.</span></li>
-                                    <li><span class="step">What I did</span><span>Completed the <a href="#" data-goto="samples" data-target="cert-ml">Machine Learning Specialization</a> (Stanford · DeepLearning.AI): neural networks, unsupervised learning, and recommenders.</span></li>
-                                    <li><span class="step">Result</span><span>I teach it to others too, including an <a href="#" data-goto="impact" data-target="talk-python">Intro to Python for Machine Learning</a> workshop.</span></li>
+                                    <li><span class="step">Need</span><span>100+ partner organizations had no shared way to show progress.</span></li>
+                                    <li><span class="step">What I did</span><span>Wrote the network's first common measurement framework (<a href="#" data-goto="impact" data-target="case-dhdp">see the platform</a>).</span></li>
+                                    <li><span class="step">Result</span><span>One set of measures every partner could report against.</span></li>
                                 </ol>
                             </div>
-                            <div class="proof" data-story="federated" hidden>
-                                <h4>The story: Federated learning</h4>
+                            <div class="proof" data-story="equity" hidden>
+                                <h4>The story: Health equity &amp; bias</h4>
                                 <ol class="story">
-                                    <li><span class="step">Need</span><span>Train AI across hospitals without moving patient data.</span></li>
-                                    <li><span class="step">What I did</span><span>Helped select Flower for federated AI through the platform's AI working group (<a href="#" data-goto="impact" data-target="case-dhdp">see the platform</a>).</span></li>
-                                    <li><span class="step">Result</span><span>A privacy-preserving approach for a network covering 10M+ patient records.</span></li>
+                                    <li><span class="step">Need</span><span>AI trained on unrepresentative data can widen gaps in care.</span></li>
+                                    <li><span class="step">What I did</span><span>Studied measuring equity and critical AI in the <a href="#" data-goto="samples" data-target="cert-ai4ph">AI for Public Health</a> certificate, and co-authored <a href="#" data-goto="impact" data-target="pub-shti">mobile health policy research</a> for rural pregnant women.</span></li>
+                                    <li><span class="step">Result</span><span>I ask who is missing from the data before I ask what the model can do.</span></li>
                                 </ol>
                             </div>
-                            <div class="proof" data-story="samd" hidden>
-                                <h4>The story: Software as a Medical Device</h4>
+                            <div class="proof" data-story="ethics" hidden>
+                                <h4>The story: AI ethics &amp; trade-offs</h4>
                                 <ol class="story">
-                                    <li><span class="step">Need</span><span>New digital pharmacy features can fall under medical device rules.</span></li>
-                                    <li><span class="step">What I did</span><span>Assessed SaMD and competitor products while scoping new opportunities at Shoppers Drug Mart (<a href="#" data-goto="impact" data-target="case-shoppers">see the case</a>).</span></li>
-                                    <li><span class="step">Result</span><span>Opportunities fed into product requirements with the regulatory questions already raised.</span></li>
+                                    <li><span class="step">Need</span><span>Healthcare teams want AI's benefits without its risks.</span></li>
+                                    <li><span class="step">What I did</span><span>Spoke on <a href="#" data-goto="impact" data-target="talk-halton">AI ethics at Halton Healthcare</a> and lectured on <a href="#" data-goto="impact" data-target="talk-mcmaster">privacy, ethics, and social impact</a> at McMaster.</span></li>
+                                    <li><span class="step">Result</span><span>Grounded in <a href="#" data-goto="samples" data-target="cert-tcps">TCPS 2</a> research ethics.</span></li>
                                 </ol>
                             </div>
-                        </div>
-                    </div>
-
-                    <div class="cat" id="skill-genai">
-                        <h3 class="cat-h">
-                            <button class="cat-header" aria-expanded="false" aria-controls="body-genai">
-                                <span class="cat-badge" aria-hidden="true">AI</span>
-                                <span class="cat-title">Generative AI</span>
-                                <span class="cat-count">9 skills</span>
-                                <span class="read-more">Open <b>+</b></span>
-                            </button>
-                        </h3>
-                        <div class="cat-body" id="body-genai" hidden>
-                            <div class="skill-chips" role="group" aria-label="Skills">
-                                <button class="skill-chip" data-story="llms" aria-pressed="false">LLMs</button>
-                                <button class="skill-chip" data-story="llms" aria-pressed="false">GPT</button>
-                                <button class="skill-chip" data-story="llms" aria-pressed="false">Gemini</button>
-                                <button class="skill-chip" data-story="agents" aria-pressed="false">Claude</button>
-                                <button class="skill-chip" data-story="llms" aria-pressed="false">Llama</button>
-                                <button class="skill-chip" data-story="llms" aria-pressed="false">Groq</button>
-                                <button class="skill-chip" data-story="llms" aria-pressed="false">Model Experimentation &amp; Testing</button>
-                                <button class="skill-chip" data-story="llms" aria-pressed="false">Hugging Face Open Source Models</button>
-                                <button class="skill-chip" data-story="agents" aria-pressed="false">Real-world Use Cases (e.g., Evidence Synthesis, Agentic AI)</button>
-                            </div>
-                            <p class="proof-empty">↑ Pick a skill to read the story behind it. <code class="snip">“Tell me the story behind your pick”</code></p>
-                            <div class="proof" data-story="llms" hidden>
-                                <h4>The story: LLM experimentation</h4>
+                            <div class="proof" data-story="codesign" hidden>
+                                <h4>The story: Co-design &amp; use cases</h4>
                                 <ol class="story">
-                                    <li><span class="step">Need</span><span>More new research arrived each month than human reviewers could screen.</span></li>
-                                    <li><span class="step">What I did</span><span>Tested GPT, Gemini, and open-source Llama models, then improved them with RAG and prompt design (<a href="#" data-goto="impact" data-target="case-nccmt">see the case</a>).</span></li>
-                                    <li><span class="step">Result</span><span><a href="#" data-goto="impact" data-target="pub-jmir">Published in JMIR</a> (2025), and I taught a <a href="#" data-goto="impact" data-target="talk-nccmt">ChatGPT &amp; AI tools workshop</a>.</span></li>
+                                    <li><span class="step">Need</span><span>A digital pharmacy product had to fit what users actually needed.</span></li>
+                                    <li><span class="step">What I did</span><span>Turned user research into end-to-end journeys and requirements (<a href="#" data-goto="impact" data-target="case-shoppers">see the case</a>), and ran a heuristic evaluation for the <a href="#" data-goto="impact" data-target="research-prevent">PREVENT program</a>.</span></li>
+                                    <li><span class="step">Result</span><span>Requirements that business, data, and UX teams could build from.</span></li>
                                 </ol>
                             </div>
-                            <div class="proof" data-story="agents" hidden>
-                                <h4>The story: Claude &amp; agentic AI</h4>
+                            <div class="proof" data-story="process" hidden>
+                                <h4>The story: Process improvement</h4>
                                 <ol class="story">
-                                    <li><span class="step">Need</span><span>Hours were lost each week to repetitive reporting, research, and admin.</span></li>
-                                    <li><span class="step">What I did</span><span>Built Claude Code pipelines and daily agents that collect data, draft communications, and scan new literature (<a href="#" data-goto="impact" data-target="case-agents">see how</a>).</span></li>
-                                    <li><span class="step">Result</span><span>Recurring work runs automatically and comes to me for review, the human-in-the-loop model I recommend to teams.</span></li>
+                                    <li><span class="step">Need</span><span>Recurring reporting was eating hours every week.</span></li>
+                                    <li><span class="step">What I did</span><span>Mapped the process and automated it with Claude Code (<a href="#" data-goto="impact" data-target="case-agents">see how</a>), backed by a <a href="#" data-goto="samples" data-target="cert-lss">Lean Six Sigma White Belt</a>.</span></li>
+                                    <li><span class="step">Result</span><span>The work now arrives for review instead of being built by hand.</span></li>
+                                </ol>
+                            </div>
+                            <div class="proof" data-story="change" hidden>
+                                <h4>The story: Change management</h4>
+                                <ol class="story">
+                                    <li><span class="step">Need</span><span>A system that works technically isn't yet ready for people.</span></li>
+                                    <li><span class="step">What I did</span><span>Promoted Epic education and escalated frontline concerns to the project team (<a href="#" data-goto="impact" data-target="case-uhn">see the case</a>).</span></li>
+                                    <li><span class="step">Result</span><span>The lesson I still apply: support needs the same resourcing as the build.</span></li>
                                 </ol>
                             </div>
                         </div>
                     </div>
 
-                    <div class="cat" id="skill-ehr">
+                    <div class="cat" id="skill-digital">
                         <h3 class="cat-h">
-                            <button class="cat-header" aria-expanded="false" aria-controls="body-ehr">
-                                <span class="cat-badge" aria-hidden="true">EH</span>
-                                <span class="cat-title">EHR Integration</span>
-                                <span class="cat-count">10 skills</span>
+                            <button class="cat-header" aria-expanded="false" aria-controls="body-digital">
+                                <span class="cat-badge" aria-hidden="true">DE</span>
+                                <span class="cat-title">Digital Enablement</span>
                                 <span class="read-more">Open <b>+</b></span>
                             </button>
                         </h3>
-                        <div class="cat-body" id="body-ehr" hidden>
+                        <div class="cat-body" id="body-digital" hidden>
                             <div class="skill-chips" role="group" aria-label="Skills">
                                 <button class="skill-chip" data-story="epic" aria-pressed="false">Experienced with EPIC EHR</button>
                                 <button class="skill-chip" data-story="epic" aria-pressed="false">Epic Cadence</button>
@@ -331,10 +414,17 @@
                                 <button class="skill-chip" data-story="change" aria-pressed="false">Change Management</button>
                                 <button class="skill-chip" data-story="tickets" aria-pressed="false">Ticketing Tools</button>
                                 <button class="skill-chip" data-story="tickets" aria-pressed="false">ServiceNow</button>
-                                <button class="skill-chip" data-story="change" aria-pressed="false">Feedback Mechanisms</button>
-                                <button class="skill-chip" data-story="change" aria-pressed="false">Learning Health Systems</button>
+                                <button class="skill-chip" data-story="samd" aria-pressed="false">SaMD</button>
+                                <button class="skill-chip" data-story="agile" aria-pressed="false">Agile &amp; Scrum</button>
+                                <button class="skill-chip" data-story="tools" aria-pressed="false">Jira</button>
+                                <button class="skill-chip" data-story="tools" aria-pressed="false">Confluence</button>
+                                <button class="skill-chip" data-story="tools" aria-pressed="false">Trello</button>
+                                <button class="skill-chip" data-story="tools" aria-pressed="false">Miro</button>
+                                <button class="skill-chip" data-story="tools" aria-pressed="false">Figma</button>
+                                <button class="skill-chip" data-story="tools" aria-pressed="false">Canva</button>
+                                <button class="skill-chip" data-story="ms365" aria-pressed="false">MS 365 Specialist (Certified)</button>
                             </div>
-                            <p class="proof-empty">↑ Pick a skill to read the story behind it. <code class="snip"><span class="k">IF</span> you pick a skill <span class="k">THEN</span> show its story</code></p>
+                            <p class="proof-empty">↑ Pick a skill to read the story behind it. <code class="snip"><span class="k">IF</span> work &gt; time <span class="k">THEN</span> prioritize <span class="k">ELSE</span> deliver</code></p>
                             <div class="proof" data-story="epic" hidden>
                                 <h4>The story: Epic go-live</h4>
                                 <ol class="story">
@@ -359,89 +449,14 @@
                                     <li><span class="step">Result</span><span>Faster ticket resolution.</span></li>
                                 </ol>
                             </div>
-                        </div>
-                    </div>
-
-                    <div class="cat" id="skill-rai">
-                        <h3 class="cat-h">
-                            <button class="cat-header" aria-expanded="false" aria-controls="body-rai">
-                                <span class="cat-badge" aria-hidden="true">RA</span>
-                                <span class="cat-title">Responsible AI</span>
-                                <span class="cat-count">8 skills</span>
-                                <span class="read-more">Open <b>+</b></span>
-                            </button>
-                        </h3>
-                        <div class="cat-body" id="body-rai" hidden>
-                            <div class="skill-chips" role="group" aria-label="Skills">
-                                <button class="skill-chip" data-story="equity" aria-pressed="false">Health Equity</button>
-                                <button class="skill-chip" data-story="equity" aria-pressed="false">Data Representation</button>
-                                <button class="skill-chip" data-story="governance" aria-pressed="false">Data Governance</button>
-                                <button class="skill-chip" data-story="equity" aria-pressed="false">Model Bias</button>
-                                <button class="skill-chip" data-story="ethics" aria-pressed="false">AI Ethics</button>
-                                <button class="skill-chip" data-story="ethics" aria-pressed="false">Risk-Reward Trade-off</button>
-                                <button class="skill-chip" data-story="governance" aria-pressed="false">Data Sovereignty</button>
-                                <button class="skill-chip" data-story="observability" aria-pressed="false">AI Observability</button>
-                            </div>
-                            <p class="proof-empty">↑ Pick a skill to read the story behind it. <code class="snip"><span class="k">IF</span> fair <span class="k">AND</span> private <span class="k">THEN</span> launch <span class="k">ELSE</span> improve</code></p>
-                            <div class="proof" data-story="equity" hidden>
-                                <h4>The story: Health equity &amp; bias</h4>
+                            <div class="proof" data-story="samd" hidden>
+                                <h4>The story: Software as a Medical Device</h4>
                                 <ol class="story">
-                                    <li><span class="step">Need</span><span>AI trained on unrepresentative data can widen gaps in care.</span></li>
-                                    <li><span class="step">What I did</span><span>Studied measuring equity and critical AI in the <a href="#" data-goto="samples" data-target="cert-ai4ph">AI for Public Health</a> certificate, and co-authored <a href="#" data-goto="impact" data-target="pub-shti">mobile health policy research</a> for rural pregnant women.</span></li>
-                                    <li><span class="step">Result</span><span>I ask who is missing from the data before I ask what the model can do.</span></li>
+                                    <li><span class="step">Need</span><span>New digital pharmacy features can fall under medical device rules.</span></li>
+                                    <li><span class="step">What I did</span><span>Assessed SaMD and competitor products while scoping new opportunities at Shoppers Drug Mart (<a href="#" data-goto="impact" data-target="case-shoppers">see the case</a>).</span></li>
+                                    <li><span class="step">Result</span><span>Opportunities fed into product requirements with the regulatory questions already raised.</span></li>
                                 </ol>
                             </div>
-                            <div class="proof" data-story="governance" hidden>
-                                <h4>The story: Data governance &amp; sovereignty</h4>
-                                <ol class="story">
-                                    <li><span class="step">Need</span><span>100+ organizations sharing data on 10M+ patients need to trust how it's handled.</span></li>
-                                    <li><span class="step">What I did</span><span>Built the platform on privacy by design (<a href="#" data-goto="impact" data-target="case-dhdp">see the platform</a>) and talked governance on <a href="#" data-goto="impact" data-target="talk-podcast">The Health Data Frontier</a> podcast.</span></li>
-                                    <li><span class="step">Result</span><span>Now contributing to international standards through <a href="#" data-goto="impact" data-target="community-iso">ISO/TC 215</a>.</span></li>
-                                </ol>
-                            </div>
-                            <div class="proof" data-story="ethics" hidden>
-                                <h4>The story: AI ethics &amp; trade-offs</h4>
-                                <ol class="story">
-                                    <li><span class="step">Need</span><span>Healthcare teams want AI's benefits without its risks.</span></li>
-                                    <li><span class="step">What I did</span><span>Spoke on <a href="#" data-goto="impact" data-target="talk-halton">AI ethics at Halton Healthcare</a> and lectured on <a href="#" data-goto="impact" data-target="talk-mcmaster">privacy, ethics, and social impact</a> at McMaster.</span></li>
-                                    <li><span class="step">Result</span><span>Grounded in <a href="#" data-goto="samples" data-target="cert-tcps">TCPS 2</a> research ethics.</span></li>
-                                </ol>
-                            </div>
-                            <div class="proof" data-story="observability" hidden>
-                                <h4>The story: AI observability</h4>
-                                <ol class="story">
-                                    <li><span class="step">Need</span><span>Models can drift and degrade after they're deployed.</span></li>
-                                    <li><span class="step">What I did</span><span>Certified in <a href="#" data-goto="samples" data-target="cert-arize">ML Observability Fundamentals</a>: explainability, drift, data quality, and performance.</span></li>
-                                    <li><span class="step">Result</span><span>It shapes how I evaluate AI tools before teams rely on them (<a href="#" data-goto="impact" data-target="case-nccmt">see the case</a>).</span></li>
-                                </ol>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="cat" id="skill-program">
-                        <h3 class="cat-h">
-                            <button class="cat-header" aria-expanded="false" aria-controls="body-program">
-                                <span class="cat-badge" aria-hidden="true">PM</span>
-                                <span class="cat-title">Product &amp; Project Management</span>
-                                <span class="cat-count">11 skills</span>
-                                <span class="read-more">Open <b>+</b></span>
-                            </button>
-                        </h3>
-                        <div class="cat-body" id="body-program" hidden>
-                            <div class="skill-chips" role="group" aria-label="Skills">
-                                <button class="skill-chip" data-story="agile" aria-pressed="false">Agile &amp; Scrum</button>
-                                <button class="skill-chip" data-story="codesign" aria-pressed="false">Co-design Methods</button>
-                                <button class="skill-chip" data-story="tools" aria-pressed="false">Confluence</button>
-                                <button class="skill-chip" data-story="tools" aria-pressed="false">Jira</button>
-                                <button class="skill-chip" data-story="tools" aria-pressed="false">Trello</button>
-                                <button class="skill-chip" data-story="tools" aria-pressed="false">Canva</button>
-                                <button class="skill-chip" data-story="tools" aria-pressed="false">Miro</button>
-                                <button class="skill-chip" data-story="tools" aria-pressed="false">Figma</button>
-                                <button class="skill-chip" data-story="process" aria-pressed="false">BPMN &amp; Process Improvement</button>
-                                <button class="skill-chip" data-story="codesign" aria-pressed="false">Use Case Mapping</button>
-                                <button class="skill-chip" data-story="ms365" aria-pressed="false">MS 365 Specialist (Certified)</button>
-                            </div>
-                            <p class="proof-empty">↑ Pick a skill to read the story behind it. <code class="snip"><span class="k">IF</span> work &gt; time <span class="k">THEN</span> prioritize <span class="k">ELSE</span> deliver</code></p>
                             <div class="proof" data-story="agile" hidden>
                                 <h4>The story: Agile delivery</h4>
                                 <ol class="story">
@@ -450,28 +465,12 @@
                                     <li><span class="step">Result</span><span>A network grown from 0 to 100+ organizations and a live demo for 500+ researchers.</span></li>
                                 </ol>
                             </div>
-                            <div class="proof" data-story="codesign" hidden>
-                                <h4>The story: Co-design &amp; use cases</h4>
-                                <ol class="story">
-                                    <li><span class="step">Need</span><span>A digital pharmacy product had to fit what users actually needed.</span></li>
-                                    <li><span class="step">What I did</span><span>Turned user research into end-to-end journeys and requirements (<a href="#" data-goto="impact" data-target="case-shoppers">see the case</a>), and ran a heuristic evaluation for the <a href="#" data-goto="impact" data-target="research-prevent">PREVENT program</a>.</span></li>
-                                    <li><span class="step">Result</span><span>Requirements that business, data, and UX teams could build from.</span></li>
-                                </ol>
-                            </div>
                             <div class="proof" data-story="tools" hidden>
                                 <h4>The story: Collaboration tools</h4>
                                 <ol class="story">
                                     <li><span class="step">Need</span><span>Many partners and workstreams need one shared picture of the work.</span></li>
                                     <li><span class="step">What I did</span><span>Plan and track in Jira and Trello, document in Confluence, map ideas in Miro, and design visuals in Figma and Canva.</span></li>
                                     <li><span class="step">Result</span><span>Used to keep delivery visible across partners (<a href="#" data-goto="impact" data-target="case-dhdp">see the platform</a>).</span></li>
-                                </ol>
-                            </div>
-                            <div class="proof" data-story="process" hidden>
-                                <h4>The story: Process improvement</h4>
-                                <ol class="story">
-                                    <li><span class="step">Need</span><span>Recurring reporting was eating hours every week.</span></li>
-                                    <li><span class="step">What I did</span><span>Mapped the process and automated it with Claude Code (<a href="#" data-goto="impact" data-target="case-agents">see how</a>), backed by a <a href="#" data-goto="samples" data-target="cert-lss">Lean Six Sigma White Belt</a>.</span></li>
-                                    <li><span class="step">Result</span><span>The work now arrives for review instead of being built by hand.</span></li>
                                 </ol>
                             </div>
                             <div class="proof" data-story="ms365" hidden>
@@ -527,9 +526,9 @@
                             </div>
                             <div class="case-foot">
                                 <span class="chip-label">Skills:</span>
-                                <a href="#" class="chip" data-goto="about" data-target="skill-program" data-skill="agile">Agile delivery</a>
+                                <a href="#" class="chip" data-goto="about" data-target="skill-digital" data-skill="agile">Agile delivery</a>
                                 <a href="#" class="chip" data-goto="about" data-target="skill-data" data-skill="omop">OMOP CDM</a>
-                                <a href="#" class="chip" data-goto="about" data-target="skill-rai" data-skill="governance">Data governance</a>
+                                <a href="#" class="chip" data-goto="about" data-target="skill-data" data-skill="governance">Data governance</a>
                                 <a class="ext" href="https://www.dhdp.ca/" target="_blank" rel="noopener">dhdp.ca ↗</a>
                             </div>
                         </div>
@@ -547,7 +546,7 @@
                             </div>
                             <div class="case-foot">
                                 <span class="chip-label">Skills:</span>
-                                <a href="#" class="chip" data-goto="about" data-target="skill-program" data-skill="agile">Program delivery</a>
+                                <a href="#" class="chip" data-goto="about" data-target="skill-digital" data-skill="agile">Program delivery</a>
                                 <a href="#" class="chip" data-goto="about" data-target="skill-data" data-skill="standards">Data standards</a>
                                 <a class="ext" href="https://www.dhdp.ca/funding-opportunities/digitalhealthinnovationfund" target="_blank" rel="noopener">The fund ↗</a>
                             </div>
@@ -566,8 +565,8 @@
                             </div>
                             <div class="case-foot">
                                 <span class="chip-label">Skills:</span>
-                                <a href="#" class="chip" data-goto="about" data-target="skill-genai" data-skill="agents">Claude &amp; agentic AI</a>
-                                <a href="#" class="chip" data-goto="about" data-target="skill-program" data-skill="process">Process improvement</a>
+                                <a href="#" class="chip" data-goto="about" data-target="skill-ai" data-skill="agents">Claude &amp; agentic AI</a>
+                                <a href="#" class="chip" data-goto="about" data-target="skill-evidence" data-skill="process">Process improvement</a>
                             </div>
                         </div>
                     </article>
@@ -584,9 +583,9 @@
                             </div>
                             <div class="case-foot">
                                 <span class="chip-label">Skills:</span>
-                                <a href="#" class="chip" data-goto="about" data-target="skill-analytics" data-skill="dash">Dashboards</a>
-                                <a href="#" class="chip" data-goto="about" data-target="skill-program" data-skill="codesign">Co-design</a>
-                                <a href="#" class="chip" data-goto="about" data-target="skill-ml" data-skill="samd">SaMD</a>
+                                <a href="#" class="chip" data-goto="about" data-target="skill-data" data-skill="dash">Dashboards</a>
+                                <a href="#" class="chip" data-goto="about" data-target="skill-evidence" data-skill="codesign">Co-design</a>
+                                <a href="#" class="chip" data-goto="about" data-target="skill-digital" data-skill="samd">SaMD</a>
                             </div>
                         </div>
                     </article>
@@ -603,9 +602,9 @@
                             </div>
                             <div class="case-foot">
                                 <span class="chip-label">Skills:</span>
-                                <a href="#" class="chip" data-goto="about" data-target="skill-ehr" data-skill="epic">Epic EHR</a>
-                                <a href="#" class="chip" data-goto="about" data-target="skill-ehr" data-skill="change">Change management</a>
-                                <a href="#" class="chip" data-goto="about" data-target="skill-ehr" data-skill="tickets">ServiceNow</a>
+                                <a href="#" class="chip" data-goto="about" data-target="skill-digital" data-skill="epic">Epic EHR</a>
+                                <a href="#" class="chip" data-goto="about" data-target="skill-evidence" data-skill="change">Change management</a>
+                                <a href="#" class="chip" data-goto="about" data-target="skill-digital" data-skill="tickets">ServiceNow</a>
                                 <a class="ext" href="https://www.uhn.ca/corporate/News/Pages/Synapse_implementation_means_we_have_entered_new_generation_at_UHN.aspx" target="_blank" rel="noopener">About Synapse ↗</a>
                             </div>
                         </div>
@@ -656,8 +655,8 @@
                             </div>
                             <div class="case-foot">
                                 <span class="chip-label">Skills:</span>
-                                <a href="#" class="chip" data-goto="about" data-target="skill-genai" data-skill="llms">LLM experimentation</a>
-                                <a href="#" class="chip" data-goto="about" data-target="skill-ml" data-skill="eval">ML evaluation</a>
+                                <a href="#" class="chip" data-goto="about" data-target="skill-ai" data-skill="llms">LLM experimentation</a>
+                                <a href="#" class="chip" data-goto="about" data-target="skill-evidence" data-skill="eval">ML evaluation</a>
                                 <a class="ext" href="https://www.jmir.org/2025/1/e69700" target="_blank" rel="noopener">Read in JMIR ↗</a>
                             </div>
                         </div>

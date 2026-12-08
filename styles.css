@@ -254,7 +254,6 @@ a:hover { color: var(--ink); }
 
 .cat-body { padding: 16px; background: var(--paper); animation: fadeIn 0.2s ease-out; }
 .cat-body[hidden] { display: none; }
-.cat-count { font: 400 12px/1 var(--mono); color: var(--gh-muted); white-space: nowrap; }
 
 /* Skill chips (the original inventory); each opens a three-bullet story */
 .skill-chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -701,7 +700,6 @@ a:hover { color: var(--ink); }
     .proof-stats { grid-template-columns: 1fr; }
     .story li { grid-template-columns: 1fr; gap: 4px; }
     .step { justify-self: start; }
-    .cat-count { display: none; }
     .talk-list { columns: 1; }
     .new-list li { flex-direction: column; gap: 4px; }
     .new-list a { white-space: normal; }
