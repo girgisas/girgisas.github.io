@@ -172,7 +172,13 @@ a:hover { color: var(--ink); }
 }
 
 /* Headline under the name */
-.profile .headshot { width: 220px; height: 220px; margin-bottom: 16px; }
+.profile .headshot {
+    width: 220px; height: 220px; margin-bottom: 16px; object-fit: contain; object-position: bottom;
+    border: 0; border-radius: 0;
+    background: radial-gradient(circle at 50% 58%, rgba(214, 90, 152, 0.45) 0%, rgba(122, 62, 106, 0.25) 42%, transparent 68%);
+    -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
+}
 .headline {
     margin-top: 2px;
     font: 800 clamp(0.6rem, 1.3vw, 0.75rem)/1.2 var(--sans); letter-spacing: 0.02em;
