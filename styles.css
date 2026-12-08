@@ -171,39 +171,32 @@ a:hover { color: var(--ink); }
     background: var(--lilac); padding: 8px 10px; border-left: 3px solid var(--pink);
 }
 
-/* Nametag: hangs from the headshot on a lanyard and sways a little */
-.headshot { margin-bottom: 0; position: relative; z-index: 2; }
-.nametag-wrap { display: flex; flex-direction: column; align-items: center; margin-top: -2px; }
-.lanyard { position: relative; width: 64px; height: 30px; }
-.lanyard::before, .lanyard::after {
-    content: ""; position: absolute; top: 0; width: 6px; height: 34px; border-radius: 2px;
-    background: repeating-linear-gradient(180deg, var(--pink) 0 6px, var(--plum) 6px 12px);
-}
-.lanyard::before { left: 8px; transform: skewX(28deg); transform-origin: top; }
-.lanyard::after { right: 8px; transform: skewX(-28deg); transform-origin: top; }
+/* Nametag: worn on a lanyard over the chest in the photo, half the photo's width */
+.portrait { position: relative; width: min(300px, 100%); container-type: inline-size; margin-bottom: 8px; }
+.portrait .headshot { width: 100%; height: auto; aspect-ratio: 1; margin: 0; }
+.lanyard { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lanyard line { stroke: var(--pink); stroke-width: 5; vector-effect: non-scaling-stroke; stroke-linecap: round; }
 .nametag {
-    position: relative; width: min(330px, 100%); padding: 0 0 14px;
-    background: #f6f1f9; color: #1b1b1b; border-radius: 10px; overflow: visible;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-    transform-origin: 50% -30px; animation: tagSway 5s ease-in-out infinite;
+    position: absolute; left: 25%; top: 76%; width: 50%;
+    background: #f6f1f9; color: #1b1b1b; border-radius: 6px; text-align: center;
+    padding-bottom: 3.5cqi; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+    transform-origin: 50% 0; animation: tagSway 5s ease-in-out infinite;
 }
 @keyframes tagSway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(1.5deg); } }
 .nt-clip {
-    position: absolute; left: 50%; top: -8px; width: 34px; height: 14px; transform: translateX(-50%);
-    background: linear-gradient(180deg, #c9c6cf, #8e8a96); border-radius: 4px;
-    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+    position: absolute; left: 50%; top: -1.8cqi; width: 9cqi; height: 3.6cqi; transform: translateX(-50%);
+    background: linear-gradient(180deg, #c9c6cf, #8e8a96); border-radius: 2px;
 }
 .nt-hello {
-    background: var(--pink); color: #fff; border-radius: 10px 10px 0 0;
-    padding: 12px 10px 6px; font: 700 11px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.14em;
+    background: var(--pink); color: #fff; border-radius: 6px 6px 0 0;
+    padding: 3cqi 2cqi 1.6cqi; font: 700 2.6cqi/1 var(--mono); text-transform: uppercase; letter-spacing: 0.1em;
 }
-.nametag h1 { margin-top: 12px; padding: 0 12px; color: #1b1b1b; font-size: clamp(1.55rem, 2.6vw, 1.85rem); white-space: nowrap; }
+.profile .nametag h1 { margin-top: 2.4cqi; padding: 0 2cqi; color: #1b1b1b; font: 800 5.2cqi/1.1 var(--sans); letter-spacing: -0.01em; white-space: nowrap; }
 .nt-headline {
-    display: inline-block; margin-top: 8px; padding: 6px 12px;
-    font: 800 1.02rem/1.2 var(--sans); letter-spacing: -0.01em; color: #fff;
-    background: var(--plum); border-radius: 6px;
+    display: inline-block; margin-top: 1.8cqi; padding: 1.2cqi 2.4cqi;
+    font: 700 3.3cqi/1.2 var(--sans); color: #fff; background: var(--plum); border-radius: 3px; white-space: nowrap;
 }
-.nametag-wrap + .profile-pills { margin-top: 18px; }
+.portrait + .profile-pills { margin-top: 28px; }
 
 /* ═══════════════════════════════════════════════════════════════
    STATS + WHAT'S NEW
