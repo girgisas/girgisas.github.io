@@ -143,7 +143,6 @@ a:hover { color: var(--ink); }
     margin-bottom: 12px;
 }
 .profile h1 { font: 800 clamp(1.9rem, 4vw, 2.5rem)/1.1 var(--sans); letter-spacing: -0.01em; }
-.profile .title { color: var(--ink-2); font-size: 1rem; margin-top: 4px; }
 .profile-pills { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px; }
 .profile-pills li {
     font: 700 11px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.04em;
@@ -171,6 +170,40 @@ a:hover { color: var(--ink); }
     font: 400 0.85rem/1.5 var(--mono) !important;
     background: var(--lilac); padding: 8px 10px; border-left: 3px solid var(--pink);
 }
+
+/* Nametag: hangs from the headshot on a lanyard and sways a little */
+.headshot { margin-bottom: 0; position: relative; z-index: 2; }
+.nametag-wrap { display: flex; flex-direction: column; align-items: center; margin-top: -2px; }
+.lanyard { position: relative; width: 64px; height: 30px; }
+.lanyard::before, .lanyard::after {
+    content: ""; position: absolute; top: 0; width: 6px; height: 34px; border-radius: 2px;
+    background: repeating-linear-gradient(180deg, var(--pink) 0 6px, var(--plum) 6px 12px);
+}
+.lanyard::before { left: 8px; transform: skewX(28deg); transform-origin: top; }
+.lanyard::after { right: 8px; transform: skewX(-28deg); transform-origin: top; }
+.nametag {
+    position: relative; width: min(330px, 100%); padding: 0 0 14px;
+    background: #f6f1f9; color: #1b1b1b; border-radius: 10px; overflow: visible;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    transform-origin: 50% -30px; animation: tagSway 5s ease-in-out infinite;
+}
+@keyframes tagSway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(1.5deg); } }
+.nt-clip {
+    position: absolute; left: 50%; top: -8px; width: 34px; height: 14px; transform: translateX(-50%);
+    background: linear-gradient(180deg, #c9c6cf, #8e8a96); border-radius: 4px;
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+}
+.nt-hello {
+    background: var(--pink); color: #fff; border-radius: 10px 10px 0 0;
+    padding: 12px 10px 6px; font: 700 11px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.14em;
+}
+.nametag h1 { margin-top: 12px; padding: 0 12px; color: #1b1b1b; font-size: clamp(1.55rem, 2.6vw, 1.85rem); white-space: nowrap; }
+.nt-headline {
+    display: inline-block; margin-top: 8px; padding: 6px 12px;
+    font: 800 1.02rem/1.2 var(--sans); letter-spacing: -0.01em; color: #fff;
+    background: var(--plum); border-radius: 6px;
+}
+.nametag-wrap + .profile-pills { margin-top: 18px; }
 
 /* ═══════════════════════════════════════════════════════════════
    STATS + WHAT'S NEW
@@ -750,7 +783,6 @@ a:hover { color: #fff; }
     background: var(--pink); color: var(--on-pink); border: 0; border-radius: 4px;
 }
 .headshot { border: 1px solid var(--line); border-radius: 10px; box-shadow: none; }
-.profile .title { color: var(--ink-2); }
 .bubble-hint { background: var(--lilac); border-left-color: var(--pink); }
 .stat dt { color: #fff; }
 .stat dd { color: var(--ink-3); }
