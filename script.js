@@ -74,6 +74,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 charIndex = 0;
                 lineStart = 0;
                 setTimeout(() => requestAnimationFrame(frame), 120);
+            } else {
+                setTimeout(() => cursor.remove(), 800);   // stop blinking soon after
             }
         }
         render();

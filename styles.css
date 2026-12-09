@@ -1007,9 +1007,18 @@ details.proof .fair { margin: 4px 14px 14px; }
     .sb-meta, .sb-link { margin-left: 0; }
 }
 
-/* Intro finale: tiny 0s and 1s, a Montserrat quote that dissolves into bits */
+/* Intro finale: tiny 0s and 1s, a pink typewriter quote that dissolves into bits */
 .bit-burst span { font-weight: 400; }
-.intro-quote { font-family: 'Montserrat', var(--sans); font-weight: 800; letter-spacing: -0.01em; }
+.intro-quote { font: 700 clamp(1.4rem, 4.4vw, 3rem)/1.2 var(--mono); color: var(--pink-ink); letter-spacing: 0; }
+/* Pink typewriter: characters appear one by one with a blinking cursor */
+.s4 .intro-quote { animation: none; opacity: 1; transform: none; }
+.q-text > .ql, .q-text > .qs { visibility: hidden; }
+.q-text > .on { visibility: visible; }
+.q-cursor {
+    display: inline-block; width: 0.55em; height: 1em; margin-left: 2px; vertical-align: -0.12em;
+    background: var(--pink); animation: twBlink 1s steps(1) infinite;
+}
+.s5 .q-cursor { display: none; }
 .q-text { display: inline-block; }
 .ql { position: relative; display: inline-block; }
 .ql-bits { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
@@ -1056,3 +1065,4 @@ details.proof .fair { margin: 4px 14px 14px; }
 }
 @keyframes twBlink { 50% { opacity: 0; } }
 .callout-bubble:has(.typewriter) { padding: 12px; }
+.s4 .cube-scene { visibility: hidden; }
