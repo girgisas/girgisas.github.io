@@ -77,10 +77,9 @@ document.addEventListener('DOMContentLoaded', function() {
         const target = document.getElementById(link.dataset.target);
         if (!target) return;
 
-        // Skills: open the category, and for a subcategory also open its story
+        // Skills: open the category the target sits in
         const cat = target.closest('.cat');
         if (cat) setCatOpen(cat, true);
-        if (target.classList.contains('sub')) target.querySelector('details').open = true;
         const impactSection = target.closest('.impact-cat');
         if (impactSection) setImpactOpen(impactSection, true);
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
