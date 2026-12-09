@@ -942,15 +942,15 @@ details.proof .fair { margin: 4px 14px 14px; }
 .cert-art.detective { animation-duration: 8s; animation-name: caPatrolSearch; }
 @keyframes caPatrol {
     0% { transform: translateX(0) scaleX(1); }
-    35%, 50% { transform: translateX(16px) scaleX(1); }
-    50.01% { transform: translateX(16px) scaleX(-1); }
+    35%, 50% { transform: translateX(13px) scaleX(1); }
+    50.01% { transform: translateX(13px) scaleX(-1); }
     85%, 99.99% { transform: translateX(0) scaleX(-1); }
     100% { transform: translateX(0) scaleX(1); }
 }
 @keyframes caPatrolSearch {
     0% { transform: translateX(0) scaleX(1); }
-    30%, 55% { transform: translateX(16px) scaleX(1); }
-    55.01% { transform: translateX(16px) scaleX(-1); }
+    30%, 55% { transform: translateX(13px) scaleX(1); }
+    55.01% { transform: translateX(13px) scaleX(-1); }
     85%, 99.99% { transform: translateX(0) scaleX(-1); }
     100% { transform: translateX(0) scaleX(1); }
 }
@@ -1033,8 +1033,10 @@ details.proof .fair { margin: 4px 14px 14px; }
     100% { opacity: 0; transform: translate(calc(var(--ox) + var(--x)), calc(var(--oy) + var(--y))); }
 }
 
-/* Cartoons sit at the right end of their certificate row, so names line up with the rest */
+/* Cartoons pace a narrow lane at the far left of their certificate row. Every
+   certificate gets the same left margin, so all the names still line up */
 .cert-row { position: relative; }
-.cert-row:has(.cert-stage) { padding-right: 84px; }
-.cert-row .cert-stage { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); width: 52px; height: 44px; }
-@media (max-width: 640px) { .cert-row:has(.cert-stage) { padding-right: 76px; } .cert-row .cert-stage { right: 10px; } }
+#certs .cert-row { padding-left: 64px; }
+#certs .cert-row .cert-stage { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 40px; height: 34px; }
+#certs .cert-art { width: 26px; }
+@media (max-width: 640px) { #certs .cert-row { padding-left: 56px; } #certs .cert-row .cert-stage { left: 10px; } }
