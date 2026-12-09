@@ -44,14 +44,15 @@
         return `<div class="bit-burst" aria-hidden="true">${out}</div>`;
     }
 
-    // ── 0s and 1s the quote dissolves into, sweeping left to right ─
+    // ── 0s and 1s the quote fizzles into, scattering in every direction ─
     function quoteBurstHTML() {
         let out = '';
-        for (let i = 0; i < 170; i++) {
-            const px = rand() * 100, py = 15 + rand() * 70;
-            const dx = Math.round(20 + rand() * 110), dy = Math.round(-40 - rand() * 120);
+        for (let i = 0; i < 200; i++) {
+            const px = rand() * 100, py = 10 + rand() * 80;
+            const angle = rand() * Math.PI * 2, dist = 40 + rand() * 220;
+            const dx = Math.round(Math.cos(angle) * dist * 1.4), dy = Math.round(Math.sin(angle) * dist);
             const size = (6 + rand() * 4).toFixed(1);
-            out += `<span style="left:${px.toFixed(1)}%;top:${py.toFixed(1)}%;--x:${dx}px;--y:${dy}px;--s:${size}px;--d:${(px / 100 * 0.55 + rand() * 0.1).toFixed(2)}s">${rand() > 0.5 ? '1' : '0'}</span>`;
+            out += `<span style="left:${px.toFixed(1)}%;top:${py.toFixed(1)}%;--x:${dx}px;--y:${dy}px;--s:${size}px;--d:${(rand() * 0.25).toFixed(2)}s">${rand() > 0.5 ? '1' : '0'}</span>`;
         }
         return `<span class="quote-burst" aria-hidden="true">${out}</span>`;
     }
