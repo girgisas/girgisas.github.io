@@ -876,24 +876,21 @@ details.proof .om-caption { padding-bottom: 14px; margin-top: -6px; }
 .project-thumb { aspect-ratio: auto; height: 200px; padding: 8px; background: var(--lilac); border-bottom: 0; }
 .project-thumb img { object-fit: contain; object-position: center; }
 
-/* Certification cartoons: mini me as a karate white belt and an ML detective */
-.cert-name.has-art { display: flex; align-items: center; gap: 14px; }
-.cert-art { width: 54px; height: auto; flex-shrink: 0; filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.5)); }
 @media (min-width: 901px) { .cert-row { grid-template-columns: 360px 1fr; } }
 
 /* Education: school logos (on a white tile so they read on the dark page) */
 .cert-name.has-logo { display: flex; align-items: center; gap: 14px; }
 .cert-name .school-logo {
     flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 8px;
-    width: 140px; height: 60px; margin: 0; padding: 6px 10px; background: #fff; border-radius: 8px;
+    width: 112px; height: 46px; margin: 0; padding: 5px 8px; background: #fff; border-radius: 7px;
 }
 .cert-name .school-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
-.cert-name .school-logo.uoft img { height: 46px; width: auto; }
+.cert-name .school-logo.uoft img { height: 35px; width: auto; }
 .cert-name .school-logo .uoft-word {
-    display: block; margin: 0; font: 700 15px/1 Georgia, 'Times New Roman', serif;
+    display: block; margin: 0; font: 700 12px/1 Georgia, 'Times New Roman', serif;
     color: #1e3765; text-transform: uppercase; letter-spacing: 0.04em;
 }
-.cert-name .school-logo .uoft-word small { display: block; font-size: 7.5px; letter-spacing: 0.14em; margin-bottom: 3px; }
+.cert-name .school-logo .uoft-word small { display: block; font-size: 6px; letter-spacing: 0.14em; margin-bottom: 2px; }
 @media (max-width: 640px) { .cert-name.has-logo { flex-direction: column; align-items: flex-start; } }
 details.proof .fair { margin: 4px 14px 14px; }
 @media (min-width: 901px) { #edu .cert-row { grid-template-columns: 440px 1fr; } }
@@ -931,3 +928,54 @@ details.proof .fair { margin: 4px 14px 14px; }
     .ic-metric { flex-direction: row; justify-content: flex-start; gap: 10px; padding: 10px 14px; border-right: 0; border-bottom: 1px solid var(--line); }
     .ic-foot .ext { margin-left: 0; }
 }
+
+/* Certification cartoons: mini me patrols a little lane beside the certificate.
+   Karate you walks to the text and back, kicking at each end; detective you walks
+   over, leans in, and scans the ground with her magnifying glass. */
+.cert-name.has-art { display: flex; align-items: center; gap: 10px; }
+.cert-stage { position: relative; display: block; flex-shrink: 0; width: 76px; height: 46px; }
+.cert-art {
+    position: absolute; left: 0; bottom: 0; width: 34px; height: auto; overflow: visible;
+    filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.5));
+    animation: caPatrol 6s linear infinite;
+}
+.cert-art.detective { animation-duration: 8s; animation-name: caPatrolSearch; }
+@keyframes caPatrol {
+    0% { transform: translateX(0) scaleX(1); }
+    35%, 50% { transform: translateX(38px) scaleX(1); }
+    50.01% { transform: translateX(38px) scaleX(-1); }
+    85%, 99.99% { transform: translateX(0) scaleX(-1); }
+    100% { transform: translateX(0) scaleX(1); }
+}
+@keyframes caPatrolSearch {
+    0% { transform: translateX(0) scaleX(1); }
+    30%, 55% { transform: translateX(38px) scaleX(1); }
+    55.01% { transform: translateX(38px) scaleX(-1); }
+    85%, 99.99% { transform: translateX(0) scaleX(-1); }
+    100% { transform: translateX(0) scaleX(1); }
+}
+.ca-step { animation: mmStep 0.36s linear infinite; }
+.ca-step-2 { animation-delay: -0.18s; }
+.ca-bob { animation: caBob 0.36s ease-in-out infinite; }
+@keyframes caBob { 50% { transform: translateY(-1.5px); } }
+.ca-kick { animation: caKick 6s ease-in-out infinite; }
+@keyframes caKick {
+    0%, 37%, 47%, 87%, 97%, 100% { transform: rotate(0); }
+    41%, 43%, 91%, 93% { transform: rotate(-80deg); }
+}
+.ca-fx { opacity: 0; animation: caFx 6s linear infinite; }
+@keyframes caFx { 0%, 40%, 45%, 90%, 95%, 100% { opacity: 0; } 41.5%, 43.5%, 91.5%, 93.5% { opacity: 1; } }
+.ca-lean { animation: caLean 8s ease-in-out infinite; }
+@keyframes caLean {
+    0%, 30%, 55%, 85%, 100% { transform: rotate(0); }
+    34%, 51%, 89%, 97% { transform: rotate(12deg); }
+}
+.ca-glass { animation: caGlass 8s ease-in-out infinite; }
+@keyframes caGlass {
+    0%, 30%, 55%, 85%, 100% { transform: translate(0, 0); }
+    35%, 45%, 90%, 96% { transform: translate(0, 15px); }
+    40%, 93% { transform: translate(5px, 15px); }
+    50% { transform: translate(0, 12px); }
+}
+.ca-q { font: 700 10px/1 var(--sans); fill: var(--pink); opacity: 0; animation: caQ 8s ease-in-out infinite; }
+@keyframes caQ { 0%, 36%, 54%, 88%, 100% { opacity: 0; } 40%, 50%, 91%, 97% { opacity: 1; } }
