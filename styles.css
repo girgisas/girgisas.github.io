@@ -1010,15 +1010,7 @@ details.proof .fair { margin: 4px 14px 14px; }
 /* Intro finale: tiny 0s and 1s, a pink typewriter quote that dissolves into bits */
 .bit-burst span { font-weight: 400; }
 .intro-quote { font: 700 clamp(1.4rem, 4.4vw, 3rem)/1.2 var(--mono); color: var(--pink-ink); letter-spacing: 0; }
-/* Pink typewriter: characters appear one by one with a blinking cursor */
-.s4 .intro-quote { animation: none; opacity: 1; transform: none; }
-.q-text > .ql, .q-text > .qs { visibility: hidden; }
-.q-text > .on { visibility: visible; }
-.q-cursor {
-    display: inline-block; width: 0.55em; height: 1em; margin-left: 2px; vertical-align: -0.12em;
-    background: var(--pink); animation: twBlink 1s steps(1) infinite;
-}
-.s5 .q-cursor { display: none; }
+
 .q-text { display: inline-block; }
 .ql { position: relative; display: inline-block; }
 .ql-bits { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
@@ -1032,7 +1024,7 @@ details.proof .fair { margin: 4px 14px 14px; }
 .ql-ch { display: inline-block; }
 .s5 .ql-ch { animation: letterBreak 0.5s var(--d) steps(1, end) forwards, letterFade 0.45s calc(var(--d) + 0.1s) ease-in forwards; }
 @keyframes letterBreak {
-    0% { color: inherit; } 25% { color: var(--pink-ink); } 50% { color: inherit; } 75% { color: var(--pink-ink); } 100% { color: var(--pink-ink); }
+    0% { color: inherit; } 25% { color: #fff; } 50% { color: inherit; } 75% { color: #fff; } 100% { color: #fff; }
 }
 @keyframes letterFade { to { opacity: 0; transform: scale(0.4) translateY(4px); filter: blur(3px); } }
 .s5 .ql-bits i { animation: letterBit 1s var(--b) cubic-bezier(0.15, 0.7, 0.3, 1) forwards; }
@@ -1066,3 +1058,4 @@ details.proof .fair { margin: 4px 14px 14px; }
 @keyframes twBlink { 50% { opacity: 0; } }
 .callout-bubble:has(.typewriter) { padding: 12px; }
 .s4 .cube-scene { visibility: hidden; }
+.tw-pending .typewriter .tw-line { visibility: hidden; }

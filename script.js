@@ -79,6 +79,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }
         render();
+        document.documentElement.classList.remove('tw-pending');
         setTimeout(() => requestAnimationFrame(frame), 200);
     }
 

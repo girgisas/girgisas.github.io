@@ -16,6 +16,9 @@
     <script>
         // Play the intro once per visit, not on deep links or for reduced motion
         try {
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.documentElement.classList.add('tw-pending');
+            }
             if (!location.hash && !sessionStorage.getItem('introSeen') &&
                 !matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 document.documentElement.classList.add('play-intro');

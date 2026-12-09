@@ -47,7 +47,7 @@
     // ── The quote, letter by letter: each letter breaks down into its own 0s and 1s ─
     function quoteHTML(text) {
         return Array.from(text).map(ch => {
-            if (ch === ' ') return '<span class="qs"> </span>';
+            if (ch === ' ') return ' ';
             const d = rand() * 0.7;
             let bits = '';
             for (let i = 0; i < 9; i++) {
@@ -76,7 +76,7 @@
                             <p class="loader-text"><span class="etl">gathering the data…</span> <span class="pct">0%</span></p>
                         </div>
                     </div>
-                    <p class="intro-quote" aria-label="Knowledge is power."><span class="q-text" aria-hidden="true">${quoteHTML('Knowledge is power.')}<span class="q-cursor"></span></span></p>
+                    <p class="intro-quote" aria-label="Knowledge is power."><span class="q-text" aria-hidden="true">${quoteHTML('Knowledge is power.')}</span></p>
                 </div>
                 <div class="intro-foot">
                     <button class="intro-skip" type="button">Skip intro ›</button>
@@ -87,13 +87,6 @@
     }
 
     function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
-
-    // Type the quote one character at a time, with a pink cursor following along
-    function typeQuote(start, step) {
-        const chars = Array.from(intro.querySelectorAll('.q-text > .ql, .q-text > .qs'));
-        const cursor = intro.querySelector('.q-cursor');
-        chars.forEach((ch, i) => at(start + i * step, () => { ch.classList.add('on'); ch.after(cursor); }));
-    }
 
     function play() {
         timers.forEach(clearTimeout);
@@ -126,10 +119,9 @@
         });
         at(5000, () => intro.classList.add('s2'));   // loading bar fades
         at(5400, () => intro.classList.add('s3'));   // cube bursts into 0s and 1s
-        at(6100, () => intro.classList.add('s4'));   // "Knowledge is power." types out
-        typeQuote(6250, 55);
-        at(8000, () => intro.classList.add('s5'));   // each letter breaks into 0s and 1s
-        at(9900, finish);
+        at(6100, () => intro.classList.add('s4'));   // "Knowledge is power."
+        at(7700, () => intro.classList.add('s5'));   // each letter breaks into 0s and 1s
+        at(9600, finish);
     }
 
     function finish() {
