@@ -860,3 +860,23 @@ details.proof .story, details.proof .omop-map, details.proof .om-caption { margi
 details.proof .story { padding-bottom: 14px; }
 details.proof .om-caption { padding-bottom: 14px; margin-top: -6px; }
 .sub.flash { animation: flashRow 1.6s ease-out; }
+
+/* Contact: the IF / THEN / ELSE line is the headline */
+.contact-section h2.contact-code { font: 700 clamp(1.25rem, 3vw, 1.8rem)/1.5 var(--mono); letter-spacing: 0; }
+.contact-code .k { color: var(--pink-ink); }
+.contact-code + .contact-links { margin-top: 24px; }
+
+/* Samples: original layout, a title bar with the description, then a smaller image */
+.projects-grid { grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 22px; }
+.project-header {
+    display: block; padding: 10px 14px; background: var(--chrome); border-bottom: 1px solid var(--line);
+    font-size: 0.95rem; line-height: 1.45; color: var(--ink-2);
+}
+.project-header strong { color: var(--ink); }
+.project-thumb { aspect-ratio: auto; height: 200px; padding: 8px; background: var(--lilac); border-bottom: 0; }
+.project-thumb img { object-fit: contain; object-position: center; }
+
+/* Certification cartoons: mini me as a karate white belt and an ML detective */
+.cert-name.has-art { display: flex; align-items: center; gap: 14px; }
+.cert-art { width: 54px; height: auto; flex-shrink: 0; filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.5)); }
+@media (min-width: 901px) { .cert-row { grid-template-columns: 360px 1fr; } }
