@@ -880,3 +880,20 @@ details.proof .om-caption { padding-bottom: 14px; margin-top: -6px; }
 .cert-name.has-art { display: flex; align-items: center; gap: 14px; }
 .cert-art { width: 54px; height: auto; flex-shrink: 0; filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.5)); }
 @media (min-width: 901px) { .cert-row { grid-template-columns: 360px 1fr; } }
+
+/* Education: school logos (on a white tile so they read on the dark page) */
+.cert-name.has-logo { display: flex; align-items: center; gap: 14px; }
+.cert-name .school-logo {
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 140px; height: 60px; margin: 0; padding: 6px 10px; background: #fff; border-radius: 8px;
+}
+.cert-name .school-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.cert-name .school-logo.uoft img { height: 46px; width: auto; }
+.cert-name .school-logo .uoft-word {
+    display: block; margin: 0; font: 700 15px/1 Georgia, 'Times New Roman', serif;
+    color: #1e3765; text-transform: uppercase; letter-spacing: 0.04em;
+}
+.cert-name .school-logo .uoft-word small { display: block; font-size: 7.5px; letter-spacing: 0.14em; margin-bottom: 3px; }
+@media (max-width: 640px) { .cert-name.has-logo { flex-direction: column; align-items: flex-start; } }
+details.proof .fair { margin: 4px 14px 14px; }
+@media (min-width: 901px) { #edu .cert-row { grid-template-columns: 440px 1fr; } }
