@@ -31,6 +31,59 @@ document.addEventListener('DOMContentLoaded', function() {
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
+    // Welcome text types itself out once the intro is done. The untyped rest of each
+    // line stays in place but invisible, so the bubble never changes size.
+    const typeLines = Array.from(document.querySelectorAll('.typewriter .tw-line'));
+    const fullText = typeLines.map(line => line.textContent);
+    let typingStarted = false;
+
+    function typeOut() {
+        if (typingStarted || !typeLines.length) return;
+        typingStarted = true;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const cursor = document.createElement('span');
+        cursor.className = 'tw-cursor';
+        cursor.setAttribute('aria-hidden', 'true');
+        typeLines.forEach(line => { line.setAttribute('aria-label', line.textContent); });
+
+        let lineIndex = 0, charIndex = 0;
+        function render() {
+            typeLines.forEach((line, i) => {
+                const text = fullText[i];
+                const shown = i < lineIndex ? text.length : i === lineIndex ? charIndex : 0;
+                line.textContent = text.slice(0, shown);
+                if (i === lineIndex) line.appendChild(cursor);
+                const rest = document.createElement('span');
+                rest.className = 'tw-rest';
+                rest.textContent = text.slice(shown);
+                line.appendChild(rest);
+            });
+        }
+        function tick() {
+            charIndex++;
+            if (charIndex > fullText[lineIndex].length) {
+                if (lineIndex === typeLines.length - 1) { render(); return; }
+                lineIndex++;
+                charIndex = 0;
+                render();
+                setTimeout(tick, 350);
+                return;
+            }
+            render();
+            const ch = fullText[lineIndex][charIndex - 1];
+            setTimeout(tick, /[.,!]/.test(ch) ? 140 : 18);
+        }
+        render();
+        setTimeout(tick, 400);
+    }
+
+    if (document.documentElement.classList.contains('play-intro')) {
+        document.addEventListener('introdone', typeOut, { once: true });
+    } else {
+        typeOut();
+    }
+
     // Skills inventory: a category opens to its subcategories
     function setCatOpen(cat, open) {
         const header = cat.querySelector('.cat-header');

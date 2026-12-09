@@ -1040,3 +1040,19 @@ details.proof .fair { margin: 4px 14px 14px; }
 #certs .cert-row .cert-stage { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 40px; height: 34px; }
 #certs .cert-art { width: 26px; }
 @media (max-width: 640px) { #certs .cert-row { padding-left: 56px; } #certs .cert-row .cert-stage { left: 10px; } }
+
+/* Welcome text: typed out in a typewriter font on the pink-edged dark panel */
+.typewriter {
+    padding: 16px 18px; background: var(--lilac); border-left: 3px solid var(--pink); border-radius: 0 6px 6px 0;
+    font: 400 0.95rem/1.75 var(--mono); color: var(--ink-2);
+}
+.callout-bubble .typewriter p { font: inherit; color: inherit; }
+.callout-bubble .typewriter p + p { margin-top: 10px; }
+.callout-bubble .typewriter .tw-hello { font-weight: 700; font-size: 1.05rem; color: var(--pink-ink); }
+.tw-rest { visibility: hidden; }
+.tw-cursor {
+    display: inline-block; width: 0.55em; height: 1.1em; margin-left: 1px; vertical-align: -0.18em;
+    background: var(--pink); animation: twBlink 1s steps(1) infinite;
+}
+@keyframes twBlink { 50% { opacity: 0; } }
+.callout-bubble:has(.typewriter) { padding: 12px; }
