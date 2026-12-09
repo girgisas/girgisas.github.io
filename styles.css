@@ -1006,3 +1006,30 @@ details.proof .fair { margin: 4px 14px 14px; }
     .sub-bubble { padding: 14px; }
     .sb-meta, .sb-link { margin-left: 0; }
 }
+
+/* Intro finale: tiny 0s and 1s, a Montserrat quote that dissolves into bits */
+.bit-burst span { font-weight: 400; }
+.intro-quote { font-family: 'Montserrat', var(--sans); font-weight: 800; letter-spacing: -0.01em; }
+.q-wrap { position: relative; display: inline-block; }
+.q-text { display: inline-block; }
+.quote-burst { position: absolute; inset: 0; pointer-events: none; }
+.quote-burst span {
+    position: absolute; font: 400 var(--s)/1 var(--mono); color: var(--lilac-ink); opacity: 0;
+}
+.quote-burst span:nth-child(3n) { color: var(--pink-ink); }
+.quote-burst span:nth-child(7n) { color: #ffc93c; }
+.s5 .quote-burst span { animation: quoteBit 1s var(--d) cubic-bezier(0.2, 0.6, 0.3, 1) forwards; }
+@keyframes quoteBit {
+    0% { opacity: 0; transform: translate(0, 0); }
+    15% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--x), var(--y)); }
+}
+.s5 .intro-quote { animation: quoteIn 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) forwards; }
+.s5 .q-text {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 40%, #000 60%, #000 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, transparent 40%, #000 60%, #000 100%);
+    -webkit-mask-size: 300% 100%; mask-size: 300% 100%;
+    -webkit-mask-position: 100% 0; mask-position: 100% 0;
+    animation: quoteWipe 0.8s ease-in forwards;
+}
+@keyframes quoteWipe { to { -webkit-mask-position: 0 0; mask-position: 0 0; } }

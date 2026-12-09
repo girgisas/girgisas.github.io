@@ -25,20 +25,35 @@
         return `<div class="cube-roll"><div class="cube">${faces}</div></div>`;
     }
 
-    // ── 0s and 1s that burst out of the cube ─────────────────────
+    // Repeatable pseudo-random numbers, so the bursts look scattered but stable
+    let seed = 7;
+    function rand() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+
+    // ── Many tiny 0s and 1s that burst out of the cube ───────────
     function burstHTML() {
         let out = '';
-        const count = 44;
-        for (let i = 0; i < count; i++) {
-            const angle = (i / count) * Math.PI * 2 + (i % 3) * 0.2;
-            const dist = 90 + ((i * 37) % 110);
-            const x = Math.round(Math.cos(angle) * dist * 1.6);
+        for (let i = 0; i < 220; i++) {
+            const angle = rand() * Math.PI * 2;
+            const dist = 30 + Math.pow(rand(), 0.7) * 260;
+            const x = Math.round(Math.cos(angle) * dist * 1.7);
             const y = Math.round(Math.sin(angle) * dist);
-            const r = ((i * 53) % 240) - 120;
-            const size = 14 + (i % 4) * 5;
-            out += `<span style="--x:${x}px;--y:${y}px;--r:${r}deg;--s:${size}px;--d:${(i % 5) * 0.03}s">${i % 2 ? '1' : '0'}</span>`;
+            const r = Math.round(rand() * 360 - 180);
+            const size = (6 + rand() * 4).toFixed(1);
+            out += `<span style="--x:${x}px;--y:${y}px;--r:${r}deg;--s:${size}px;--d:${(rand() * 0.15).toFixed(2)}s">${rand() > 0.5 ? '1' : '0'}</span>`;
         }
         return `<div class="bit-burst" aria-hidden="true">${out}</div>`;
+    }
+
+    // ── 0s and 1s the quote dissolves into, sweeping left to right ─
+    function quoteBurstHTML() {
+        let out = '';
+        for (let i = 0; i < 170; i++) {
+            const px = rand() * 100, py = 15 + rand() * 70;
+            const dx = Math.round(20 + rand() * 110), dy = Math.round(-40 - rand() * 120);
+            const size = (6 + rand() * 4).toFixed(1);
+            out += `<span style="left:${px.toFixed(1)}%;top:${py.toFixed(1)}%;--x:${dx}px;--y:${dy}px;--s:${size}px;--d:${(px / 100 * 0.55 + rand() * 0.1).toFixed(2)}s">${rand() > 0.5 ? '1' : '0'}</span>`;
+        }
+        return `<span class="quote-burst" aria-hidden="true">${out}</span>`;
     }
 
     function build() {
@@ -59,7 +74,7 @@
                             <p class="loader-text"><span class="etl">gathering the data…</span> <span class="pct">0%</span></p>
                         </div>
                     </div>
-                    <p class="intro-quote"><span class="q-spark" aria-hidden="true">✦</span>Knowledge is power.<span class="q-spark" aria-hidden="true">✦</span></p>
+                    <p class="intro-quote"><span class="q-wrap"><span class="q-text">Knowledge is power.</span>${quoteBurstHTML()}</span></p>
                 </div>
                 <div class="intro-foot">
                     <button class="intro-skip" type="button">Skip intro ›</button>
@@ -75,6 +90,7 @@
         timers.forEach(clearTimeout);
         timers.length = 0;
         intro.className = 'intro';
+        seed = 7;
         build();
         root.classList.add('play-intro');
         intro.querySelector('.intro-skip').focus({ preventScroll: true });
@@ -102,7 +118,8 @@
         at(5000, () => intro.classList.add('s2'));   // loading bar fades
         at(5400, () => intro.classList.add('s3'));   // cube bursts into 0s and 1s
         at(6100, () => intro.classList.add('s4'));   // "Knowledge is power."
-        at(8300, finish);
+        at(7700, () => intro.classList.add('s5'));   // the quote dissolves into 0s and 1s
+        at(9000, finish);
     }
 
     function finish() {
