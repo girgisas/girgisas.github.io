@@ -582,8 +582,11 @@ a:hover { color: var(--ink); }
     opacity: 0; transform: scale(0.8);
 }
 .q-spark { color: var(--pink); font-size: 0.6em; animation: sparkle 2.2s ease-in-out infinite; }
-.s4 .intro-quote { animation: quoteIn 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) forwards; }
-@keyframes quoteIn { to { opacity: 1; transform: scale(1); } }
+.s4 .intro-quote { animation: quoteIn 0.9s ease-out forwards; }
+@keyframes quoteIn {
+    from { opacity: 0; transform: scale(0.97); filter: blur(8px); }
+    to { opacity: 1; transform: scale(1); filter: blur(0); }
+}
 
 @media (max-width: 640px) {
     .play-intro .intro { padding: 8px; }
@@ -1057,7 +1060,6 @@ details.proof .fair { margin: 4px 14px 14px; }
 }
 @keyframes twBlink { 50% { opacity: 0; } }
 .callout-bubble:has(.typewriter) { padding: 12px; }
-.s4 .cube-scene { visibility: hidden; }
 .tw-pending .typewriter .tw-line { visibility: hidden; }
 
 /* Phones: no sideways wobble, comfortable tap targets, iOS-safe intro sizing */

@@ -119,7 +119,7 @@
         });
         at(5000, () => intro.classList.add('s2'));   // loading bar fades
         at(5400, () => intro.classList.add('s3'));   // cube bursts into 0s and 1s
-        at(6100, () => intro.classList.add('s4'));   // "Knowledge is power."
+        at(5850, () => intro.classList.add('s4'));   // "Knowledge is power." fades in as the bits drift away
         at(7700, () => intro.classList.add('s5'));   // each letter breaks into 0s and 1s
         at(9600, finish);
     }
