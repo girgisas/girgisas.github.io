@@ -979,3 +979,30 @@ details.proof .fair { margin: 4px 14px 14px; }
 }
 .ca-q { font: 700 10px/1 var(--sans); fill: var(--pink); opacity: 0; animation: caQ 8s ease-in-out infinite; }
 @keyframes caQ { 0%, 36%, 54%, 88%, 100% { opacity: 0; } 40%, 50%, 91%, 97% { opacity: 1; } }
+
+/* Impact: the original portfolio layout. Collapsible sections holding sub-bubbles,
+   each a heading, one meta line, and short bullets, in a single readable column */
+.impact-body { padding: 16px; }
+.sub-bubble {
+    max-width: 900px; margin: 0 auto 12px; padding: 16px 20px;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
+    scroll-margin-top: 110px; transition: border-color 0.15s;
+}
+.sub-bubble:last-child { margin-bottom: 0; }
+.sub-bubble:hover { border-color: var(--plum); }
+.sub-bubble h4 { display: flex; gap: 8px; align-items: baseline; font: 700 1.08rem/1.35 var(--sans); color: var(--ink); }
+.sub-bubble h4::before { content: "✦"; color: var(--pink); font-size: 0.75rem; }
+.sb-meta { margin: 2px 0 0 20px; font: 400 12px/1.5 var(--mono); color: var(--pink-ink); }
+.sub-bubble ul { list-style: none; display: grid; gap: 8px; margin: 12px 0 0; }
+.sub-bubble li { position: relative; padding-left: 20px; font-size: 0.95rem; line-height: 1.6; color: var(--ink-2); scroll-margin-top: 120px; }
+.sub-bubble li::before { content: ""; position: absolute; left: 6px; top: 0.7em; width: 5px; height: 5px; border-radius: 50%; background: var(--pink); }
+.sub-bubble li b { color: var(--ink); }
+.sub-bubble a { color: var(--pink-ink); }
+.sb-link { margin: 12px 0 0 20px; font-size: 0.85rem; font-weight: 600; }
+.sb-highlight { border-color: var(--plum); background: linear-gradient(135deg, var(--paper) 0%, #2a1d27 100%); }
+.sub-bubble.flash, .sub-bubble li.flash { animation: flashRow 1.6s ease-out; }
+@media (max-width: 640px) {
+    .impact-body { padding: 10px; }
+    .sub-bubble { padding: 14px; }
+    .sb-meta, .sb-link { margin-left: 0; }
+}
