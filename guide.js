@@ -118,6 +118,12 @@
             };
         }
 
+        // Phones and small screens: stand in the bottom-right corner, sunflower raised,
+        // so she never lands on top of the text
+        if (!mouse && innerWidth < 700) {
+            return { fx: innerWidth - w * 0.4 - 6, fy: innerHeight - 8, px: innerWidth * 0.45, py: innerHeight * 0.35 };
+        }
+
         // Just after a tab switch: run up under the tab and point at it
         const tab = document.querySelector('.tab-button.active');
         if (tab && performance.now() < tabFocusUntil) {

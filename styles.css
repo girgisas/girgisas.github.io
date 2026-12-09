@@ -1059,3 +1059,18 @@ details.proof .fair { margin: 4px 14px 14px; }
 .callout-bubble:has(.typewriter) { padding: 12px; }
 .s4 .cube-scene { visibility: hidden; }
 .tw-pending .typewriter .tw-line { visibility: hidden; }
+
+/* Phones: no sideways wobble, comfortable tap targets, iOS-safe intro sizing */
+html { overflow-x: hidden; }
+@supports (overflow-x: clip) { html, body { overflow-x: clip; } }
+button, a, .cat-header, .cat-banner { -webkit-tap-highlight-color: rgba(214, 90, 152, 0.18); }
+.intro-window { width: min(960px, 100%, calc((100dvh - 110px) * 1.7778)); }
+.sb-link a, .new-list a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+@media (max-width: 640px) {
+    .callout-bubble .s2 { right: 6px; top: -14px; }
+    .sb-link { margin-top: 8px; }
+}
+@media (max-width: 640px) {
+    .contact-links { flex-direction: column; align-items: stretch; }
+    .contact-link { justify-content: center; padding: 12px 14px; font-size: 0.95rem; overflow-wrap: normal; word-break: keep-all; }
+}
