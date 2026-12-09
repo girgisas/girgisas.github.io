@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Skills inventory: a category opens to its proof
+    // Skills inventory: a category opens to its subcategories
     function setCatOpen(cat, open) {
         const header = cat.querySelector('.cat-header');
         cat.classList.toggle('open', open);
@@ -40,25 +40,9 @@ document.addEventListener('DOMContentLoaded', function() {
         cat.querySelector('.cat-body').hidden = !open;
     }
 
-    // Each skill opens the three-bullet story that proves it
-    function showStory(cat, chip) {
-        cat.querySelectorAll('.skill-chip').forEach(c => {
-            c.classList.toggle('active', c === chip);
-            c.setAttribute('aria-pressed', c === chip);
-        });
-        const key = chip ? chip.dataset.story : null;
-        cat.querySelectorAll('.proof').forEach(proof => { proof.hidden = proof.dataset.story !== key; });
-        cat.querySelector('.proof-empty').hidden = Boolean(chip);
-    }
-
     document.querySelectorAll('.cat').forEach(cat => {
         cat.querySelector('.cat-header').addEventListener('click', () => {
             setCatOpen(cat, !cat.classList.contains('open'));
-        });
-        cat.querySelectorAll('.skill-chip').forEach(chip => {
-            chip.addEventListener('click', () => {
-                showStory(cat, chip.classList.contains('active') ? null : chip);
-            });
         });
     });
 
@@ -93,10 +77,10 @@ document.addEventListener('DOMContentLoaded', function() {
         const target = document.getElementById(link.dataset.target);
         if (!target) return;
 
-        if (target.classList.contains('cat')) {
-            setCatOpen(target, true);
-            if (link.dataset.skill) showStory(target, target.querySelector(`.skill-chip[data-story="${link.dataset.skill}"]`));
-        }
+        // Skills: open the category, and for a subcategory also open its story
+        const cat = target.closest('.cat');
+        if (cat) setCatOpen(cat, true);
+        if (target.classList.contains('sub')) target.querySelector('details').open = true;
         const impactSection = target.closest('.impact-cat');
         if (impactSection) setImpactOpen(impactSection, true);
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
