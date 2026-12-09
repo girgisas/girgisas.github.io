@@ -897,3 +897,37 @@ details.proof .om-caption { padding-bottom: 14px; margin-top: -6px; }
 @media (max-width: 640px) { .cert-name.has-logo { flex-direction: column; align-items: flex-start; } }
 details.proof .fair { margin: 4px 14px 14px; }
 @media (min-width: 901px) { #edu .cert-row { grid-template-columns: 440px 1fr; } }
+
+/* Impact cards: a headline number, a title, one meta line, three short bullets */
+.cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 16px; margin-bottom: 18px; }
+.impact-card {
+    display: grid; grid-template-columns: 112px 1fr; overflow: hidden; scroll-margin-top: 110px;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
+    transition: border-color 0.15s, transform 0.15s;
+}
+.impact-card:hover { border-color: var(--plum); transform: translateY(-2px); }
+.ic-metric {
+    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px;
+    padding: 14px 8px; text-align: center;
+    background: linear-gradient(160deg, var(--lilac) 0%, #2a1d27 100%); border-right: 1px solid var(--line);
+}
+.ic-metric b { font: 800 clamp(1.5rem, 2.6vw, 1.9rem)/1 var(--sans); color: #fff; letter-spacing: -0.02em; }
+.ic-metric span { font: 400 11px/1.3 var(--mono); color: var(--lilac-ink); }
+.ic-highlight .ic-metric { background: linear-gradient(160deg, var(--pink) 0%, var(--plum) 100%); }
+.ic-highlight .ic-metric span { color: #fff; }
+.ic-body { padding: 14px 16px; }
+.ic-body h4 { font: 700 1.02rem/1.3 var(--sans); color: var(--ink); }
+.ic-meta { margin-top: 3px; font: 400 11.5px/1.45 var(--mono); color: var(--pink-ink); }
+.ic-body ul { list-style: none; display: grid; gap: 5px; margin-top: 10px; }
+.ic-body li { position: relative; padding-left: 16px; font-size: 0.9rem; line-height: 1.45; color: var(--ink-2); }
+.ic-body li::before { content: "✦"; position: absolute; left: 0; top: 1px; font-size: 0.65rem; color: var(--pink); }
+.ic-body li b { color: #fff; }
+.ic-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+.ic-foot .chip { font-size: 0.72rem; padding: 2px 9px; }
+.ic-foot .ext { margin-left: auto; font-size: 0.8rem; }
+.impact-card.flash { animation: flash 1.6s ease-out; }
+@media (max-width: 640px) {
+    .impact-card { grid-template-columns: 1fr; }
+    .ic-metric { flex-direction: row; justify-content: flex-start; gap: 10px; padding: 10px 14px; border-right: 0; border-bottom: 1px solid var(--line); }
+    .ic-foot .ext { margin-left: 0; }
+}
