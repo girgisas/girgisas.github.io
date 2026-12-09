@@ -47,7 +47,9 @@ document.addEventListener('DOMContentLoaded', function() {
         cursor.setAttribute('aria-hidden', 'true');
         typeLines.forEach(line => { line.setAttribute('aria-label', line.textContent); });
 
-        let lineIndex = 0, charIndex = 0;
+        // Fast and time-based: the welcome line in 0.5s, the paragraph in 1s
+        const durations = [500, 1000];
+        let lineIndex = 0, charIndex = 0, lineStart = 0;
         function render() {
             typeLines.forEach((line, i) => {
                 const text = fullText[i];
@@ -60,22 +62,22 @@ document.addEventListener('DOMContentLoaded', function() {
                 line.appendChild(rest);
             });
         }
-        function tick() {
-            charIndex++;
-            if (charIndex > fullText[lineIndex].length) {
-                if (lineIndex === typeLines.length - 1) { render(); return; }
+        function frame(now) {
+            if (!lineStart) lineStart = now;
+            const total = fullText[lineIndex].length;
+            const duration = durations[lineIndex] || 1000;
+            charIndex = Math.min(total, Math.ceil((now - lineStart) / duration * total));
+            render();
+            if (charIndex < total) return requestAnimationFrame(frame);
+            if (lineIndex < typeLines.length - 1) {
                 lineIndex++;
                 charIndex = 0;
-                render();
-                setTimeout(tick, 350);
-                return;
+                lineStart = 0;
+                setTimeout(() => requestAnimationFrame(frame), 120);
             }
-            render();
-            const ch = fullText[lineIndex][charIndex - 1];
-            setTimeout(tick, /[.,!]/.test(ch) ? 140 : 18);
         }
         render();
-        setTimeout(tick, 400);
+        setTimeout(() => requestAnimationFrame(frame), 200);
     }
 
     if (document.documentElement.classList.contains('play-intro')) {
