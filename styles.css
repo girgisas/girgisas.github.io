@@ -1010,20 +1010,25 @@ details.proof .fair { margin: 4px 14px 14px; }
 /* Intro finale: tiny 0s and 1s, a Montserrat quote that dissolves into bits */
 .bit-burst span { font-weight: 400; }
 .intro-quote { font-family: 'Montserrat', var(--sans); font-weight: 800; letter-spacing: -0.01em; }
-.q-wrap { position: relative; display: inline-block; }
 .q-text { display: inline-block; }
-.quote-burst { position: absolute; inset: 0; pointer-events: none; }
-.quote-burst span {
-    position: absolute; font: 400 var(--s)/1 var(--mono); color: var(--lilac-ink); opacity: 0;
+.ql { position: relative; display: inline-block; }
+.ql-bits { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.ql-bits i {
+    position: absolute; font: 400 var(--s)/1 var(--mono); font-style: normal; color: var(--lilac-ink);
+    opacity: 0; transform: translate(var(--ox), var(--oy));
 }
-.quote-burst span:nth-child(3n) { color: var(--pink-ink); }
-.quote-burst span:nth-child(7n) { color: #ffc93c; }
-.s5 .quote-burst span { animation: quoteBit 1.1s var(--d) cubic-bezier(0.15, 0.7, 0.3, 1) forwards; }
-@keyframes quoteBit {
-    0% { opacity: 0; transform: translate(0, 0); }
-    15% { opacity: 1; }
-    100% { opacity: 0; transform: translate(var(--x), var(--y)); }
+.ql-bits i:nth-child(3n) { color: var(--pink-ink); }
+.ql-bits i:nth-child(4n) { color: #ffc93c; }
+/* Each letter flickers, crumbles, and is gone; its bits scatter outward */
+.ql-ch { display: inline-block; }
+.s5 .ql-ch { animation: letterBreak 0.5s var(--d) steps(1, end) forwards, letterFade 0.45s calc(var(--d) + 0.1s) ease-in forwards; }
+@keyframes letterBreak {
+    0% { color: inherit; } 25% { color: var(--pink-ink); } 50% { color: inherit; } 75% { color: var(--pink-ink); } 100% { color: var(--pink-ink); }
 }
-.s5 .intro-quote { animation: quoteIn 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) forwards; }
-.s5 .q-text { animation: quoteFizzle 0.6s ease-in forwards; }
-@keyframes quoteFizzle { to { opacity: 0; filter: blur(6px); transform: scale(1.06); } }
+@keyframes letterFade { to { opacity: 0; transform: scale(0.4) translateY(4px); filter: blur(3px); } }
+.s5 .ql-bits i { animation: letterBit 1s var(--b) cubic-bezier(0.15, 0.7, 0.3, 1) forwards; }
+@keyframes letterBit {
+    0% { opacity: 1; transform: translate(var(--ox), var(--oy)); }
+    70% { opacity: 1; }
+    100% { opacity: 0; transform: translate(calc(var(--ox) + var(--x)), calc(var(--oy) + var(--y))); }
+}

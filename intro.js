@@ -44,17 +44,18 @@
         return `<div class="bit-burst" aria-hidden="true">${out}</div>`;
     }
 
-    // ── 0s and 1s the quote fizzles into, scattering in every direction ─
-    function quoteBurstHTML() {
-        let out = '';
-        for (let i = 0; i < 200; i++) {
-            const px = rand() * 100, py = 10 + rand() * 80;
-            const angle = rand() * Math.PI * 2, dist = 40 + rand() * 220;
-            const dx = Math.round(Math.cos(angle) * dist * 1.4), dy = Math.round(Math.sin(angle) * dist);
-            const size = (6 + rand() * 4).toFixed(1);
-            out += `<span style="left:${px.toFixed(1)}%;top:${py.toFixed(1)}%;--x:${dx}px;--y:${dy}px;--s:${size}px;--d:${(rand() * 0.25).toFixed(2)}s">${rand() > 0.5 ? '1' : '0'}</span>`;
-        }
-        return `<span class="quote-burst" aria-hidden="true">${out}</span>`;
+    // ── The quote, letter by letter: each letter breaks down into its own 0s and 1s ─
+    function quoteHTML(text) {
+        return Array.from(text).map(ch => {
+            if (ch === ' ') return ' ';
+            const d = rand() * 0.7;
+            let bits = '';
+            for (let i = 0; i < 9; i++) {
+                const angle = rand() * Math.PI * 2, dist = 25 + rand() * 120;
+                bits += `<i style="--x:${Math.round(Math.cos(angle) * dist * 1.3)}px;--y:${Math.round(Math.sin(angle) * dist)}px;--ox:${Math.round(rand() * 70 - 35)}%;--oy:${Math.round(rand() * 60 - 30)}%;--s:${(6 + rand() * 4).toFixed(1)}px;--b:${(d + 0.12 + rand() * 0.15).toFixed(2)}s">${rand() > 0.5 ? '1' : '0'}</i>`;
+            }
+            return `<span class="ql" style="--d:${d.toFixed(2)}s"><span class="ql-ch">${ch}</span><span class="ql-bits">${bits}</span></span>`;
+        }).join('');
     }
 
     function build() {
@@ -75,7 +76,7 @@
                             <p class="loader-text"><span class="etl">gathering the data…</span> <span class="pct">0%</span></p>
                         </div>
                     </div>
-                    <p class="intro-quote"><span class="q-wrap"><span class="q-text">Knowledge is power.</span>${quoteBurstHTML()}</span></p>
+                    <p class="intro-quote" aria-label="Knowledge is power."><span class="q-text" aria-hidden="true">${quoteHTML('Knowledge is power.')}</span></p>
                 </div>
                 <div class="intro-foot">
                     <button class="intro-skip" type="button">Skip intro ›</button>
@@ -120,7 +121,7 @@
         at(5400, () => intro.classList.add('s3'));   // cube bursts into 0s and 1s
         at(6100, () => intro.classList.add('s4'));   // "Knowledge is power."
         at(7700, () => intro.classList.add('s5'));   // the quote dissolves into 0s and 1s
-        at(9000, finish);
+        at(9600, finish);
     }
 
     function finish() {
